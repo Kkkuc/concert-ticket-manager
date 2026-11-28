@@ -105,3 +105,9 @@ button {
     font-size: 12px;
     margin-top: 4px;
 }
+
+.form-success {
+    color: green;
+    font-size: 13px;
+    margin-top: 12px;
+}

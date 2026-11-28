@@ -1,5 +1,5 @@
-function clearErrors(form)
-{
+
+function clearErrors(form) {
     form.querySelectorAll(".invalid").forEach(function (input) {
         input.classList.remove("invalid");
     });
@@ -7,10 +7,13 @@ function clearErrors(form)
     form.querySelectorAll(".field-error").forEach(function (error) {
         error.remove();
     });
+
+    form.querySelectorAll(".form-success").forEach(function (message) {
+        message.remove();
+    });
 }
 
-function showError(input, message)
-{
+function showError(input, message) {
     input.classList.add("invalid");
 
     const error = document.createElement("small");
@@ -20,23 +23,28 @@ function showError(input, message)
     input.after(error);
 }
 
-async function registerUser(event, form)
-{
+function showSuccess(form, message) {
+    const success = document.createElement("p");
+    success.className = "form-success";
+    success.textContent = message;
+
+    form.append(success);
+}
+
+async function registerUser(event, form) {
     event.preventDefault();
     clearErrors(form);
-    try
-    {
+
+    try {
         const response = await fetch(form.action, {
             method: "POST",
             body: new FormData(form)
         });
 
-        if (response.status === 422)
-        {
+        if (response.status === 422) {
             const errors = await response.json();
 
-            for (const [field, message] of Object.entries(errors))
-            {
+            for (const [field, message] of Object.entries(errors)) {
                 const input = form.elements.namedItem(field);
 
                 if (input) {
@@ -47,9 +55,14 @@ async function registerUser(event, form)
         }
 
         if (response.ok) {
-            window.location.href = "http://localhost:5000";
-        }
+            form.reset();
 
+            document.getElementById("login-tab").checked = true;
+
+            const loginForm = document.getElementById("login-form");
+            clearErrors(loginForm);
+            showSuccess(loginForm, "Konto utworzone. Możesz się zalogować.");
+        }
         else {
             alert("Błąd serwera: " + response.status);
         }
@@ -60,19 +73,17 @@ async function registerUser(event, form)
     }
 }
 
-async function loginUser(event, form)
-{
+async function loginUser(event, form) {
     event.preventDefault();
     clearErrors(form);
-    try
-    {
+
+    try {
         const response = await fetch(form.action, {
             method: "POST",
             body: new FormData(form)
         });
 
-        if (response.status === 401)
-        {
+        if (response.status === 401) {
             const result = await response.json();
             const input = form.elements.namedItem("password");
 
@@ -83,14 +94,18 @@ async function loginUser(event, form)
         }
 
         if (response.ok) {
-            window.location.href = "http://localhost:5000";
-        }
+            const result = await response.json();
 
+            if (result.token) {
+                window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1";
+            } else {
+                alert("Serwer nie zwrócił tokenu JWT.");
+            }
+        }
         else {
             alert("Błąd serwera: " + response.status);
         }
     }
-
     catch (error) {
         console.error(error);
         alert("Nie udało się połączyć z serwerem.");
