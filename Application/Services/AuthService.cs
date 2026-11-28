@@ -1,34 +1,40 @@
 using Application.DTOs;
+using Application.Interfaces;
 using Application.Validation;
 using Domain.Models;
 using Microsoft.AspNetCore.Identity;
-using System.Security.Claims;
 
 namespace Application.Services;
 
-public class AuthService
+public class AuthService(
+    IUserRepository users,
+    ITokenService tokens,
+    IPasswordHasher<User> passwordHasher)
 {
-    private readonly UserValidator _validator = new();
-    private readonly PasswordHasher<User> _passwordHasher = new();
-
-    public Dictionary<string, string> ValidateRegistration(RegisterRequest user)
+    public async Task<Dictionary<string, string>?> RegisterAsync(
+        RegisterRequest request)
     {
-        return _validator.Validate(user);
-    }
+        var errors = new UserValidator().Validate(request);
 
-    public string NormalizeEmail(string email)
-    {
-        return email.Trim().ToLowerInvariant();
-    }
+        if (errors.Count > 0)
+            return errors;
 
-    public User CreateUser(RegisterRequest request)
-    {
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        if (await users.EmailExistsAsync(email))
+        {
+            return new Dictionary<string, string>
+            {
+                ["email"] = "Użytkownik z takim e-mailem już istnieje."
+            };
+        }
+
         var user = new User
         {
             UserId = Guid.NewGuid(),
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
-            Email = NormalizeEmail(request.Email),
+            Email = email,
             PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
                 ? null : request.PhoneNumber,
             PasswordHash = string.Empty,
@@ -37,27 +43,28 @@ public class AuthService
         };
 
         user.PasswordHash =
-            _passwordHasher.HashPassword(user, request.Password);
+            passwordHasher.HashPassword(user, request.Password);
 
-        return user;
+        await users.AddAsync(user);
+
+        return null;
     }
 
-    public bool VerifyPassword(User user, string password)
+    public async Task<string?> LoginAsync(string email, string password)
     {
-        return _passwordHasher.VerifyHashedPassword(
-            user,
-            user.PasswordHash,
-            password
-        ) != PasswordVerificationResult.Failed;
-    }
+        email = email.Trim().ToLowerInvariant();
 
-    public Claim[] CreateClaims(User user)
-    {
-        return new[]
-        {
-            new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-            new Claim(ClaimTypes.Email, user.Email),
-            new Claim(ClaimTypes.Role, user.Role)
-        };
+        var user = await users.GetByEmailAsync(email);
+
+        if (user == null)
+            return null;
+
+        var result = passwordHasher.VerifyHashedPassword(
+            user, user.PasswordHash, password);
+
+        if (result == PasswordVerificationResult.Failed)
+            return null;
+
+        return tokens.CreateToken(user);
     }
 }

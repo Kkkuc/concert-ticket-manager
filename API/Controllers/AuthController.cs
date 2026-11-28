@@ -1,26 +1,19 @@
 using Application.DTOs;
 using Application.Services;
-using Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
 
 namespace API.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(
-    AppDbContext db,
-    AuthService authService,
-    SymmetricSecurityKey signingKey) : ControllerBase
+public class AuthController(AuthService authService) : ControllerBase
 {
     [HttpPost("register")]
     public async Task<IActionResult> Register()
     {
         var form = await Request.ReadFormAsync();
 
-        var user = new RegisterRequest
+        var request = new RegisterRequest
         {
             FirstName = form["first_name"].ToString(),
             LastName = form["last_name"].ToString(),
@@ -30,26 +23,10 @@ public class AuthController(
             ConfirmPassword = form["confirm_password"].ToString()
         };
 
-        var errors = authService.ValidateRegistration(user);
+        var errors = await authService.RegisterAsync(request);
 
-        if (errors.Count > 0)
+        if (errors != null)
             return UnprocessableEntity(errors);
-
-        var email = authService.NormalizeEmail(user.Email);
-
-        if (await db.Users.AnyAsync(u => u.Email == email))
-        {
-            return UnprocessableEntity(
-                new Dictionary<string, string>
-                {
-                    ["email"] = "Użytkownik z takim e-mailem już istnieje."
-                });
-        }
-
-        var newUser = authService.CreateUser(user);
-
-        db.Users.Add(newUser);
-        await db.SaveChangesAsync();
 
         return Ok();
     }
@@ -59,33 +36,16 @@ public class AuthController(
     {
         var form = await Request.ReadFormAsync();
 
-        var email = authService.NormalizeEmail(
-            form["email"].ToString());
+        var token = await authService.LoginAsync(
+            form["email"].ToString(),
+            form["password"].ToString());
 
-        var password = form["password"].ToString();
-
-        var user = await db.Users.FirstOrDefaultAsync(
-            u => u.Email == email);
-
-        if (user == null || !authService.VerifyPassword(user, password))
+        if (token == null)
         {
             return Unauthorized(
                 new { error = "Nieprawidłowy e-mail lub hasło." });
         }
 
-        var token = new JwtSecurityToken(
-            issuer: "concert-ticket-manager",
-            audience: "concert-ticket-manager-client",
-            claims: authService.CreateClaims(user),
-            expires: DateTime.UtcNow.AddHours(1),
-            signingCredentials: new SigningCredentials(
-                signingKey,
-                SecurityAlgorithms.HmacSha256)
-        );
-
-        return Ok(new
-        {
-            token = new JwtSecurityTokenHandler().WriteToken(token)
-        });
+        return Ok(new { token });
     }
 }
