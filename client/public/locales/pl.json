@@ -1,7 +1,10 @@
 {
   "nav": {
+    "systemTitle": "System obsługi koncertów",
     "login": "Logowanie",
-    "register": "Załóż konto"
+    "register": "Załóż konto",
+    "myAccount": "Moje konto",
+    "logout": "Wyloguj się"
   },
   "auth": {
     "systemTitle": "System obsługi koncertów",

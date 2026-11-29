@@ -1,7 +1,10 @@
 {
   "nav": {
+    "systemTitle": "Concert Ticket Manager",
     "login": "Log in",
-    "register": "Sign up"
+    "register": "Sign up",
+    "myAccount": "My account",
+    "logout": "Log out"
   },
   "auth": {
     "systemTitle": "Concert Ticket Manager",
