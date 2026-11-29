@@ -156,7 +156,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(x => x.ArtistId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
-        
+
         modelBuilder.Entity<TicketPool>(pool =>
         {
             pool.ToTable("ticket_pools", t =>
@@ -199,7 +199,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(o => o.ClientId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
-        
+
         modelBuilder.Entity<OrderItem>(item =>
         {
             item.ToTable("order_items", t => t.HasCheckConstraint("CK_order_items_quantity_positive", "quantity > 0"));
@@ -221,7 +221,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(i => i.TicketPoolId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
-        
+
         modelBuilder.Entity<Ticket>(ticket =>
         {
             ticket.ToTable("tickets");
@@ -246,7 +246,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(t => t.TicketPoolId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
-        
+
         modelBuilder.Entity<Payment>(payment =>
         {
             payment.ToTable("payments");
@@ -255,10 +255,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             payment.Property(p => p.PaymentId).HasColumnName("pk_payment_id");
             payment.Property(p => p.OrderId).HasColumnName("fk_order_id");
             payment.Property(p => p.Provider).HasColumnName("provider").HasMaxLength(100).IsRequired();
-            payment.Property(p => p.ProviderPaymentId).HasColumnName("provider_payment_id").HasMaxLength(255).IsRequired();
+            payment.Property(p => p.ProviderPaymentId).HasColumnName("provider_payment_id").HasMaxLength(255)
+                .IsRequired();
             payment.Property(p => p.PaymentMethod).HasColumnName("payment_method").HasConversion<string>();
             payment.Property(p => p.Amount).HasColumnName("amount").HasPrecision(10, 2);
-            payment.Property(p => p.Currency).HasColumnName("currency").HasMaxLength(3).HasDefaultValue("PLN").IsRequired();
+            payment.Property(p => p.Currency).HasColumnName("currency").HasMaxLength(3).HasDefaultValue("PLN")
+                .IsRequired();
             payment.Property(p => p.Status).HasColumnName("status").HasConversion<string>();
             payment.Property(p => p.CreatedAt).HasColumnName("created_at");
             payment.Property(p => p.CompletedAt).HasColumnName("completed_at");
@@ -286,7 +288,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey<CancelledPayment>(c => c.PaymentId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
-        
+
         modelBuilder.Entity<GateToken>(gt =>
         {
             gt.ToTable("gate_tokens");
@@ -305,7 +307,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(g => g.EventId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
-        
+
         modelBuilder.Entity<UserLog>(log =>
         {
             log.ToTable("user_logs");
@@ -322,7 +324,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(l => l.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
-        
+
         modelBuilder.Entity<EventLog>(log =>
         {
             log.ToTable("event_logs");
@@ -345,7 +347,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(l => l.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
-        
+
         modelBuilder.Entity<TicketLog>(log =>
         {
             log.ToTable("ticket_logs");
@@ -368,7 +370,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(l => l.OrderId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
-        
+
         modelBuilder.Entity<OrderHistory>(oh =>
         {
             oh.ToTable("order_history");
