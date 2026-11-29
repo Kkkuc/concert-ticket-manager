@@ -1,77 +1,109 @@
+import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router";
+import { FormInput } from "../components/auth/FormInput.tsx";
+
 export default function RegisterPage() {
-    const inputClass =
-        "box-border w-full p-2.25 border border-[#aaa] rounded-[3px] focus:outline-none focus:border-[#333]";
+    const navigate = useNavigate();
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setErrors({});
+        setIsSubmitting(true);
+
+        const formData = new FormData(event.currentTarget);
+
+        try {
+            const response = await fetch("/api/auth/register", {
+                method: "POST",
+                body: formData,
+            });
+
+            if (response.status === 422) {
+                const validationErrors = await response.json();
+                setErrors(validationErrors);
+                return;
+            }
+
+            if (response.ok) {
+                navigate("/login", {
+                    state: {
+                        successMessage:
+                            "Konto utworzone. Możesz się zalogować.",
+                    },
+                });
+                return;
+            }
+
+            alert(`Błąd serwera: ${response.status}`);
+        } catch (error) {
+            console.error(error);
+            alert("Nie udało się połączyć z serwerem.");
+        } finally {
+            setIsSubmitting(false);
+        }
+    }
 
     return (
         <>
             <h2 className="mt-0 mb-3 text-xl font-bold">Rejestracja</h2>
 
-            <form noValidate>
-                <label htmlFor="first-name" className="block mt-3 mb-1.25">
-                    Imię
-                </label>
-                <input
+            <form onSubmit={handleSubmit} noValidate>
+                <FormInput
                     id="first-name"
-                    name="firstName"
+                    name="first_name"
                     type="text"
-                    className={inputClass}
+                    label="Imię"
+                    error={errors.first_name}
                 />
 
-                <label htmlFor="last-name" className="block mt-3 mb-1.25">
-                    Nazwisko
-                </label>
-                <input
+                <FormInput
                     id="last-name"
-                    name="lastName"
+                    name="last_name"
                     type="text"
-                    className={inputClass}
+                    label="Nazwisko"
+                    error={errors.last_name}
                 />
 
-                <label htmlFor="register-email" className="block mt-3 mb-1.25">
-                    E-mail
-                </label>
-                <input
+                <FormInput
                     id="register-email"
                     name="email"
                     type="email"
-                    className={inputClass}
+                    label="E-mail"
+                    error={errors.email}
                 />
 
-                <label htmlFor="phone" className="block mt-3 mb-1.25">
-                    Telefon (opcjonalnie)
-                </label>
-                <input
+                <FormInput
                     id="phone"
-                    name="phoneNumber"
+                    name="phone_number"
                     type="tel"
-                    className={inputClass}
+                    label="Telefon (opcjonalnie)"
+                    error={errors.phone_number}
                 />
 
-                <label htmlFor="register-password" className="block mt-3 mb-1.25">
-                    Hasło
-                </label>
-                <input
+                <FormInput
                     id="register-password"
                     name="password"
                     type="password"
-                    className={inputClass}
+                    label="Hasło"
+                    error={errors.password}
                 />
 
-                <label htmlFor="confirm-password" className="block mt-3 mb-1.25">
-                    Powtórz hasło
-                </label>
-                <input
+                <FormInput
                     id="confirm-password"
-                    name="confirmPassword"
+                    name="confirm_password"
                     type="password"
-                    className={inputClass}
+                    label="Powtórz hasło"
+                    error={errors.confirm_password}
                 />
 
                 <button
                     type="submit"
-                    className="w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222]"
+                    disabled={isSubmitting}
+                    className="w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222] disabled:opacity-50"
                 >
-                    Załóż konto
+                    {isSubmitting ? "Tworzenie konta..." : "Załóż konto"}
                 </button>
             </form>
         </>
