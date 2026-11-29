@@ -10,4 +10,9 @@ public class User
     public string PasswordHash { get; set; } 
     public string Role { get; set; } = "USER";
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    
+    public Coordinator? Coordinator { get; set; }
+    public ICollection<UserLog> UserLogs { get; set; } = [];
+    public ICollection<EventLog> EventLogs { get; set; } = [];
+    public ICollection<Order> Orders { get; set; } = [];
 }
