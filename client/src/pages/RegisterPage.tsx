@@ -1,18 +1,20 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router";
-import { FormInput } from "../components/auth/FormInput.tsx";
-import { registerUser } from "../services/authService.ts";
+import {useState, type FormEvent} from "react";
+import {useNavigate} from "react-router";
+import {FormInput} from "../components/auth/FormInput.tsx";
+import {registerUser} from "../services/authService.ts";
+import {useTranslation} from "react-i18next";
 
 const REGISTER_FIELDS = [
-    { id: "first-name", name: "first_name", type: "text", label: "Imię" },
-    { id: "last-name", name: "last_name", type: "text", label: "Nazwisko" },
-    { id: "register-email", name: "email", type: "email", label: "E-mail" },
-    { id: "phone", name: "phone_number", type: "tel", label: "Telefon (opcjonalnie)" },
-    { id: "register-password", name: "password", type: "password", label: "Hasło" },
-    { id: "confirm-password", name: "confirm_password", type: "password", label: "Powtórz hasło" },
+    {id: "first-name", name: "first_name", type: "text", labelKey: "auth.firstName"},
+    {id: "last-name", name: "last_name", type: "text", labelKey: "auth.lastName"},
+    {id: "register-email", name: "email", type: "email", labelKey: "auth.email"},
+    {id: "phone", name: "phone_number", type: "tel", labelKey: "auth.phone"},
+    {id: "register-password", name: "password", type: "password", labelKey: "auth.password"},
+    {id: "confirm-password", name: "confirm_password", type: "password", labelKey: "auth.confirmPassword"},
 ] as const;
 
 export default function RegisterPage() {
+    const {t} = useTranslation();
     const navigate = useNavigate();
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [generalError, setGeneralError] = useState<string | null>(null);
@@ -29,7 +31,7 @@ export default function RegisterPage() {
 
         if (result.ok) {
             navigate("/login", {
-                state: { successMessage: "Konto utworzone. Możesz się zalogować." },
+                state: {successMessage: t("auth.accountCreated")},
             });
             return;
         }
@@ -49,11 +51,13 @@ export default function RegisterPage() {
                 {REGISTER_FIELDS.map((field) => (
                     <FormInput
                         key={field.id}
-                        {...field}
+                        id={field.id}
+                        name={field.name}
+                        type={field.type}
+                        label={t(field.labelKey)}
                         error={errors[field.name]}
                     />
                 ))}
-
                 {generalError && (
                     <p className="text-red-600 text-xs mt-3">{generalError}</p>
                 )}
@@ -63,7 +67,9 @@ export default function RegisterPage() {
                     disabled={isSubmitting}
                     className="w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222] disabled:opacity-50"
                 >
-                    {isSubmitting ? "Tworzenie konta..." : "Załóż konto"}
+                    {isSubmitting
+                        ? t("auth.submittingRegister")
+                        : t("auth.submitRegister")}
                 </button>
             </form>
         </>
