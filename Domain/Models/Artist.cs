@@ -21,4 +21,6 @@ public class Artist
     [MaxLength(255)]
     [Column("genre", TypeName = "varchar(255)")]
     public string? Genre { get; set; }
-}
+    
+    public ICollection<EventArtist> EventArtists { get; set; } = [];
+} 
