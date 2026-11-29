@@ -25,5 +25,10 @@
   },
   "footer": {
     "copyright": "© {{year}} System obsługi koncertów"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "description": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "backHome": "Wróć na stronę główną"
   }
 }
