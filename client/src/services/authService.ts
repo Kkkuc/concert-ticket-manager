@@ -30,3 +30,48 @@ export async function registerUser(formData: FormData): Promise<RegisterResult> 
         };
     }
 }
+
+export type LoginResult =
+    | { ok: true; token: string }
+    | { ok: false; credentialsError: string }
+    | { ok: false; generalError: string };
+
+export async function loginUser(formData: FormData): Promise<LoginResult> {
+    try {
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            body: formData,
+        });
+
+        if (response.status === 401) {
+            const result = await response.json();
+            return {
+                ok: false,
+                credentialsError: result.error ?? "Nieprawidłowy e-mail lub hasło.",
+            };
+        }
+
+        if (response.ok) {
+            const result = await response.json();
+
+            if (!result.token) {
+                return {
+                    ok: false,
+                    generalError: "Serwer nie zwrócił tokenu JWT.",
+                };
+            }
+
+            return { ok: true, token: result.token };
+        }
+
+        return {
+            ok: false,
+            generalError: `Wystąpił błąd serwera (${response.status}).`,
+        };
+    } catch {
+        return {
+            ok: false,
+            generalError: "Nie udało się połączyć z serwerem.",
+        };
+    }
+}

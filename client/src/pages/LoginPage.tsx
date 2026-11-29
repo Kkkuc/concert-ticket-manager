@@ -1,6 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { FormInput } from "../components/auth/FormInput.tsx";
+import { loginUser } from "../services/authService.ts";
+
+const LOGIN_FIELDS = [
+    { id: "login-email", name: "email", type: "email", label: "E-mail" },
+    { id: "login-password", name: "password", type: "password", label: "Hasło" },
+] as const;
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -9,45 +15,28 @@ export default function LoginPage() {
         ?.successMessage;
 
     const [passwordError, setPasswordError] = useState<string | undefined>();
+    const [generalError, setGeneralError] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         setPasswordError(undefined);
+        setGeneralError(null);
         setIsSubmitting(true);
 
-        const formData = new FormData(event.currentTarget);
+        const result = await loginUser(new FormData(event.currentTarget));
+        setIsSubmitting(false);
 
-        try {
-            const response = await fetch("/api/auth/login", {
-                method: "POST",
-                body: formData,
-            });
+        if (result.ok) {
+            localStorage.setItem("token", result.token);
+            navigate("/");
+            return;
+        }
 
-            if (response.status === 401) {
-                const result = await response.json();
-                setPasswordError(result.error);
-                return;
-            }
-
-            if (response.ok) {
-                const result = await response.json();
-
-                if (result.token) {
-                    localStorage.setItem("token", result.token);
-                    navigate("/");
-                } else {
-                    alert("Serwer nie zwrócił tokenu JWT.");
-                }
-                return;
-            }
-
-            alert(`Błąd serwera: ${response.status}`);
-        } catch (error) {
-            console.error(error);
-            alert("Nie udało się połączyć z serwerem.");
-        } finally {
-            setIsSubmitting(false);
+        if ("credentialsError" in result) {
+            setPasswordError(result.credentialsError);
+        } else {
+            setGeneralError(result.generalError);
         }
     }
 
@@ -56,22 +45,19 @@ export default function LoginPage() {
             <h2 className="mt-0 mb-3 text-xl font-bold">Logowanie</h2>
 
             <form onSubmit={handleSubmit} noValidate>
-                <FormInput
-                    id="login-email"
-                    name="email"
-                    type="email"
-                    label="E-mail"
-                />
+                {LOGIN_FIELDS.map((field) => (
+                    <FormInput
+                        key={field.id}
+                        {...field}
+                        error={field.name === "password" ? passwordError : undefined}
+                    />
+                ))}
 
-                <FormInput
-                    id="login-password"
-                    name="password"
-                    type="password"
-                    label="Hasło"
-                    error={passwordError}
-                />
+                {generalError && (
+                    <p className="text-red-600 text-xs mt-3">{generalError}</p>
+                )}
 
-                {successMessage && !passwordError && (
+                {successMessage && !passwordError && !generalError && (
                     <p className="text-green-700 text-[13px] mt-3">
                         {successMessage}
                     </p>
