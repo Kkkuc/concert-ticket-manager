@@ -2,13 +2,15 @@ import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { FormInput } from "../components/auth/FormInput.tsx";
 import { loginUser } from "../services/authService.ts";
+import { useTranslation } from "react-i18next";
 
 const LOGIN_FIELDS = [
-    { id: "login-email", name: "email", type: "email", label: "E-mail" },
-    { id: "login-password", name: "password", type: "password", label: "Hasło" },
+    { id: "login-email", name: "email", type: "email", labelKey: "auth.email"},
+    { id: "login-password", name: "password", type: "password", labelKey: "auth.password" },
 ] as const;
 
 export default function LoginPage() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const location = useLocation();
     const successMessage = (location.state as { successMessage?: string } | null)
@@ -42,13 +44,18 @@ export default function LoginPage() {
 
     return (
         <>
-            <h2 className="mt-0 mb-3 text-xl font-bold">Logowanie</h2>
+            <h2 className="mt-0 mb-3 text-xl font-bold">
+                {t("auth.loginTitle")}
+            </h2>
 
             <form onSubmit={handleSubmit} noValidate>
                 {LOGIN_FIELDS.map((field) => (
                     <FormInput
                         key={field.id}
-                        {...field}
+                        id={field.id}
+                        name={field.name}
+                        type={field.type}
+                        label={t(field.labelKey)}
                         error={field.name === "password" ? passwordError : undefined}
                     />
                 ))}
@@ -68,7 +75,7 @@ export default function LoginPage() {
                     disabled={isSubmitting}
                     className="w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222] disabled:opacity-50"
                 >
-                    {isSubmitting ? "Logowanie..." : "Zaloguj się"}
+                    {isSubmitting ? t("auth.submittingLogin") : t("auth.submitLogin")}
                 </button>
             </form>
         </>
