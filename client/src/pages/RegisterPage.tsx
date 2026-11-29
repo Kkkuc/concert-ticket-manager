@@ -1,13 +1,13 @@
 export default function RegisterPage() {
     const inputClass =
-        "box-border w-full p-[9px] border border-[#aaa] rounded-[3px] focus:outline-none focus:border-[#333]";
+        "box-border w-full p-2.25 border border-[#aaa] rounded-[3px] focus:outline-none focus:border-[#333]";
 
     return (
         <>
-            <h2 className="mt-0 mb-3 text-[20px] font-bold">Rejestracja</h2>
+            <h2 className="mt-0 mb-3 text-xl font-bold">Rejestracja</h2>
 
             <form noValidate>
-                <label htmlFor="first-name" className="block mt-3 mb-[5px]">
+                <label htmlFor="first-name" className="block mt-3 mb-1.25">
                     Imię
                 </label>
                 <input
@@ -17,7 +17,7 @@ export default function RegisterPage() {
                     className={inputClass}
                 />
 
-                <label htmlFor="last-name" className="block mt-3 mb-[5px]">
+                <label htmlFor="last-name" className="block mt-3 mb-1.25">
                     Nazwisko
                 </label>
                 <input
@@ -27,7 +27,7 @@ export default function RegisterPage() {
                     className={inputClass}
                 />
 
-                <label htmlFor="register-email" className="block mt-3 mb-[5px]">
+                <label htmlFor="register-email" className="block mt-3 mb-1.25">
                     E-mail
                 </label>
                 <input
@@ -37,7 +37,7 @@ export default function RegisterPage() {
                     className={inputClass}
                 />
 
-                <label htmlFor="phone" className="block mt-3 mb-[5px]">
+                <label htmlFor="phone" className="block mt-3 mb-1.25">
                     Telefon (opcjonalnie)
                 </label>
                 <input
@@ -47,7 +47,7 @@ export default function RegisterPage() {
                     className={inputClass}
                 />
 
-                <label htmlFor="register-password" className="block mt-3 mb-[5px]">
+                <label htmlFor="register-password" className="block mt-3 mb-1.25">
                     Hasło
                 </label>
                 <input
@@ -57,7 +57,7 @@ export default function RegisterPage() {
                     className={inputClass}
                 />
 
-                <label htmlFor="confirm-password" className="block mt-3 mb-[5px]">
+                <label htmlFor="confirm-password" className="block mt-3 mb-1.25">
                     Powtórz hasło
                 </label>
                 <input
@@ -67,15 +67,9 @@ export default function RegisterPage() {
                     className={inputClass}
                 />
 
-                {/* Przykład wyglądu komunikatu sukcesu z Twojego CSS:
-                <p className="text-green-700 text-[13px] mt-3">
-                    Konto utworzone. Możesz się zalogować.
-                </p>
-                */}
-
                 <button
                     type="submit"
-                    className="w-full mt-[18px] p-[10px] border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222]"
+                    className="w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222]"
                 >
                     Załóż konto
                 </button>

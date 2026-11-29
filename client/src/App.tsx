@@ -4,7 +4,7 @@ import HomePage from "./pages/HomePage.tsx";
 import LoginPage from "./pages/LoginPage.tsx";
 import RegisterPage from "./pages/RegisterPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import AuthLayout from "./components/AuthLayout.tsx";
+import AuthLayout from "./components/auth/AuthLayout.tsx";
 
 function App() {
 
