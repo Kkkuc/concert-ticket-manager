@@ -1,10 +1,13 @@
 import { Link } from "react-router";
 import { NavbarButton, type NavbarButtonInterface } from "./NavbarButton.tsx";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
+    const { t } = useTranslation();
+
     const buttons: NavbarButtonInterface[] = [
-        { id: 0, to: "/login", text: "Logowanie" },
-        { id: 1, to: "/register", text: "Załóż konto", variant: "primary" },
+        { id: 0, to: "/login", text: t("nav.login") },
+        { id: 1, to: "/register", text: t("nav.register"), variant: "primary" },
     ];
 
     return (
