@@ -11,7 +11,7 @@ export default function HomePage(){
 
 
     return <div>
-        <p>{message}</p>
         Home page
+        <p>{message}</p>
     </div>
 }

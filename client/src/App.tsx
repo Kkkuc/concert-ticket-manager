@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router"
-import Layout from "./components/Layout.tsx";
+import Layout from "./components/layout/Layout.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import LoginPage from "./pages/LoginPage.tsx";
 import RegisterPage from "./pages/RegisterPage.tsx";
