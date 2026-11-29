@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "login": "Log in",
+    "register": "Sign up"
+  },
+  "auth": {
+    "systemTitle": "Concert Ticket Manager",
+    "loginTitle": "Log in",
+    "registerTitle": "Register",
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone (optional)",
+    "confirmPassword": "Confirm password",
+    "submitLogin": "Log in",
+    "submittingLogin": "Logging in...",
+    "submitRegister": "Create account",
+    "submittingRegister": "Creating account...",
+    "accountCreated": "Account created. You can now log in."
+  },
+  "home": {
+    "greeting": "Hello {{firstName}} {{lastName}}",
+    "title": "Home page"
+  },
+  "footer": {
+    "copyright": "© {{year}} Concert Ticket Manager"
+  }
+}

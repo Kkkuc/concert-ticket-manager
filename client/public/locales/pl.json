@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "login": "Logowanie",
+    "register": "Załóż konto"
+  },
+  "auth": {
+    "systemTitle": "System obsługi koncertów",
+    "loginTitle": "Logowanie",
+    "registerTitle": "Rejestracja",
+    "email": "E-mail",
+    "password": "Hasło",
+    "firstName": "Imię",
+    "lastName": "Nazwisko",
+    "phone": "Telefon (opcjonalnie)",
+    "confirmPassword": "Powtórz hasło",
+    "submitLogin": "Zaloguj się",
+    "submittingLogin": "Logowanie...",
+    "submitRegister": "Załóż konto",
+    "submittingRegister": "Tworzenie konta...",
+    "accountCreated": "Konto utworzone. Możesz się zalogować."
+  },
+  "home": {
+    "greeting": "Cześć {{firstName}} {{lastName}}",
+    "title": "Strona główna"
+  },
+  "footer": {
+    "copyright": "© {{year}} System obsługi koncertów"
+  }
+}
