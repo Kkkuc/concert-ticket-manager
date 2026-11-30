@@ -16,4 +16,17 @@ public class AdminCoordinatorsController(ICoordinatorVerificationService service
         var pending = await service.GetPendingAsync();
         return Ok(pending);
     }
+
+    [HttpPost("{userId}/approve")]
+    public async Task<IActionResult> Approve(Guid userId)
+    {
+        var successApprove = await service.ApproveAsync(userId);
+
+        if (!successApprove)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
 }
