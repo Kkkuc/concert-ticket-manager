@@ -1,65 +1,37 @@
-using System.Globalization;
 using Application.DTOs;
 using Application.Interfaces;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.Validation;
 
-public class UserValidator(IApplicationDbContext context) : IUserValidator
+public class UserValidator : AbstractValidator<RegisterRequestDto>
 {
-    public async Task<Dictionary<string, string>> ValidateRegistrationAsync(
-        RegisterRequestDto request,
-        CancellationToken cancellationToken = default)
+    public UserValidator(IApplicationDbContext context)
     {
-        var errors = new Dictionary<string, string>();
+        RuleFor(x => x.FirstName)
+            .NotEmpty().WithMessage("Imię jest wymagane.");
 
-        ValidateFields(request, errors);
+        RuleFor(x => x.LastName)
+            .NotEmpty().WithMessage("Nazwisko jest wymagane.");
 
-        if (errors.Count > 0)
-            return errors;
+        RuleFor(x => x.Email)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty().WithMessage("Niepoprawny e-mail.")
+            .EmailAddress().WithMessage("Niepoprawny e-mail.")
+            .MustAsync(async (email, ct) =>
+                !await context.Users.AnyAsync(
+                    u => u.Email == email.Trim().ToLowerInvariant(), ct))
+            .WithMessage("Użytkownik z takim e-mailem już istnieje.");
 
-        var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+        RuleFor(x => x.PhoneNumber)
+            .Matches(@"^\d{9}$").WithMessage("Telefon musi mieć 9 cyfr.")
+            .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber));
 
-        var emailExists = await context.Users
-            .AnyAsync(u => u.Email == normalizedEmail, cancellationToken);
+        RuleFor(x => x.Password)
+            .MinimumLength(8).WithMessage("Hasło musi mieć minimum 8 znaków.");
 
-        if (emailExists)
-            errors["email"] = "Użytkownik z takim e-mailem już istnieje.";
-
-        return errors;
-    }
-
-    private static void ValidateFields(
-        RegisterRequestDto request,
-        Dictionary<string, string> errors)
-    {
-        if (string.IsNullOrWhiteSpace(request.FirstName))
-            errors["firstName"] = "Imię jest wymagane.";
-
-        if (string.IsNullOrWhiteSpace(request.LastName))
-            errors["lastName"] = "Nazwisko jest wymagane.";
-
-        if (string.IsNullOrWhiteSpace(request.Email) || !request.Email.Contains('@'))
-            errors["email"] = "Niepoprawny e-mail.";
-
-        if (!string.IsNullOrWhiteSpace(request.PhoneNumber))
-        {
-            var trimmedPhone = request.PhoneNumber.Trim();
-            var isNineDigits = trimmedPhone.Length == 9 &&
-                               long.TryParse(
-                                   trimmedPhone,
-                                   NumberStyles.None,
-                                   CultureInfo.InvariantCulture,
-                                   out _);
-
-            if (!isNineDigits)
-                errors["phoneNumber"] = "Telefon musi mieć 9 cyfr.";
-        }
-
-        if (string.IsNullOrEmpty(request.Password) || request.Password.Length < 8)
-            errors["password"] = "Hasło musi mieć minimum 8 znaków.";
-
-        if (request.Password != request.ConfirmPassword)
-            errors["confirmPassword"] = "Hasła nie są identyczne.";
+        RuleFor(x => x.ConfirmPassword)
+            .Equal(x => x.Password).WithMessage("Hasła nie są identyczne.");
     }
 }

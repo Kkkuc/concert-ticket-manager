@@ -1,7 +1,9 @@
+using Application.DTOs;
 using Application.Interfaces;
 using Application.Services;
 using Application.Validation;
 using Domain.Models;
+using FluentValidation;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -13,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 
-builder.Services.AddScoped<IUserValidator, UserValidator>();
+builder.Services.AddScoped<IValidator<RegisterRequestDto>, UserValidator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();

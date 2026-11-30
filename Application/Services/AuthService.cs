@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Domain.Models;
+using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,15 +11,19 @@ public class AuthService(
     IApplicationDbContext context,
     ITokenService tokens,
     IPasswordHasher<User> passwordHasher,
-    IUserValidator userValidator) : IAuthService
+    IValidator<RegisterRequestDto> validator) : IAuthService
 {
     public async Task<Dictionary<string, string>?> RegisterAsync(
         RegisterRequestDto request,
         CancellationToken cancellationToken = default)
     {
-        var errors = await userValidator.ValidateRegistrationAsync(request, cancellationToken);
-        if (errors.Count > 0)
-            return errors;
+        var validationResult = await validator.ValidateAsync(request, cancellationToken);
+        if (!validationResult.IsValid)
+        {
+            return validationResult.Errors
+                .GroupBy(e => ToCamelCase(e.PropertyName))
+                .ToDictionary(g => g.Key, g => g.First().ErrorMessage);
+        }
 
         var user = CreateUserEntity(request);
 
@@ -43,6 +48,11 @@ public class AuthService(
 
         return tokens.CreateToken(user);
     }
+
+    private static string ToCamelCase(string propertyName) =>
+        string.IsNullOrEmpty(propertyName)
+            ? propertyName
+            : char.ToLowerInvariant(propertyName[0]) + propertyName[1..];
 
     private static string NormalizeEmail(string email) =>
         email.Trim().ToLowerInvariant();
