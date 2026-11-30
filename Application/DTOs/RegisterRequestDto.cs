@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Application.DTOs;
 
 public class RegisterRequestDto(
@@ -14,4 +16,10 @@ public class RegisterRequestDto(
     public string? PhoneNumber { get; } = phoneNumber;
     public string Password { get; } = password;
     public string ConfirmPassword { get; } = confirmPassword;
+    
+    public bool IsCoordinator { get; set; }
+    public string? OrganizationName { get; set; }
+    [StringLength(10, MinimumLength = 10)]
+    public string? Nip { get; set; }
+    public string? BankAccountNumber { get; set; }
 }
