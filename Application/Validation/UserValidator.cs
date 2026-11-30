@@ -32,5 +32,25 @@ public class UserValidator : AbstractValidator<RegisterRequestDto>
 
         RuleFor(x => x.ConfirmPassword)
             .Equal(x => x.Password).WithMessage("auth.errors.passwordsDoNotMatch");
+        
+        When(x => x.IsCoordinator, () =>
+        {
+            RuleFor(x => x.OrganizationName)
+                .NotEmpty().WithMessage("auth.errors.organizationNameRequired")
+                .MaximumLength(255).WithMessage("auth.errors.organizationNameTooLong");
+
+            RuleFor(x => x.Nip)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage("auth.errors.nipRequired")
+                .Matches(@"^\d{10}$").WithMessage("auth.errors.invalidNip")
+                .MustAsync(async (nip, ct) =>
+                    !await context.Coordinators.AnyAsync(c => c.Nip == nip!.Trim(), ct))
+                .WithMessage("auth.errors.nipTaken");
+
+            RuleFor(x => x.BankAccountNumber)
+                .NotEmpty().WithMessage("auth.errors.bankAccountRequired")
+                .MaximumLength(34).WithMessage("auth.errors.bankAccountTooLong");
+        });
+        
     }
 }
