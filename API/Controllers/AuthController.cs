@@ -38,10 +38,10 @@ public class AuthController(
 
         Response.Cookies.Append(AuthCookieName, token, new CookieOptions
         {
-            HttpOnly = true, // Brak dostępu z poziomu document.cookie (ochrona przed XSS)
-            Secure = !env.IsDevelopment(), // W devie działa na http://localhost:5000, na produkcji wymusza HTTPS
-            SameSite = SameSiteMode.Strict, // Ochrona przed CSRF
-            Expires = DateTimeOffset.UtcNow.AddHours(1) // Dopasuj do czasu życia tokenu w JwtTokenService
+            HttpOnly = true,
+            Secure = !env.IsDevelopment(), 
+            SameSite = SameSiteMode.Strict, 
+            Expires = DateTimeOffset.UtcNow.AddHours(1) // Should be the same as Jwt Token's one
         });
 
         return Ok();
