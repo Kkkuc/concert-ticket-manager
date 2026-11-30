@@ -33,7 +33,7 @@ public class AuthService(
             user.Coordinator = new Coordinator
             {
                 UserId = user.UserId,
-                OrganizationName = request.OrganizationName.Trim(),
+                OrganizationName = request.OrganizationName!.Trim(),
                 Nip = request.Nip!.Trim(),
                 BankAccountNumber = request.BankAccountNumber!.Trim(),
                 IsVerified = false
