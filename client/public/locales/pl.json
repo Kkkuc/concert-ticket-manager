@@ -20,7 +20,20 @@
     "submittingLogin": "Logowanie...",
     "submitRegister": "Załóż konto",
     "submittingRegister": "Tworzenie konta...",
-    "accountCreated": "Konto utworzone. Możesz się zalogować."
+    "accountCreated": "Konto utworzone. Możesz się zalogować.",
+    "errors": {
+      "firstNameRequired": "Imię jest wymagane.",
+      "lastNameRequired": "Nazwisko jest wymagane.",
+      "invalidEmail": "Niepoprawny e-mail.",
+      "emailTaken": "Użytkownik z takim e-mailem już istnieje.",
+      "invalidPhone": "Telefon musi mieć 9 cyfr.",
+      "passwordTooShort": "Hasło musi mieć minimum 8 znaków.",
+      "passwordsDoNotMatch": "Hasła nie są identyczne.",
+      "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+      "serverError": "Wystąpił błąd serwera ({{status}}).",
+      "networkError": "Nie udało się połączyć z serwerem.",
+      "missingToken": "Serwer nie zwrócił tokenu JWT."
+    }
   },
   "home": {
     "greeting": "Cześć {{firstName}} {{lastName}}",

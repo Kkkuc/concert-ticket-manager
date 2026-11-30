@@ -28,7 +28,7 @@ public class AuthController(IAuthService authService) : ControllerBase
         var token = await authService.LoginAsync(request, cancellationToken);
 
         return token is null
-            ? Unauthorized(new { error = "Nieprawidłowy e-mail lub hasło." })
+            ? Unauthorized(new { error = "auth.errors.invalidCredentials" })
             : Ok(new { token });
     }
 }

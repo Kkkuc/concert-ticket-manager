@@ -62,7 +62,11 @@ export default function LoginPage() {
                         name={field.name}
                         type={field.type}
                         label={t(field.labelKey)}
-                        error={field.name === "password" ? passwordError : undefined}
+                        error={
+                            field.name === "password" && passwordError
+                                ? t(passwordError)
+                                : undefined
+                        }
                     />
                 ))}
 

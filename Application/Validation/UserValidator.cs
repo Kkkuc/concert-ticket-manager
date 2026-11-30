@@ -10,28 +10,28 @@ public class UserValidator : AbstractValidator<RegisterRequestDto>
     public UserValidator(IApplicationDbContext context)
     {
         RuleFor(x => x.FirstName)
-            .NotEmpty().WithMessage("Imię jest wymagane.");
+            .NotEmpty().WithMessage("auth.errors.firstNameRequired");
 
         RuleFor(x => x.LastName)
-            .NotEmpty().WithMessage("Nazwisko jest wymagane.");
+            .NotEmpty().WithMessage("auth.errors.lastNameRequired");
 
         RuleFor(x => x.Email)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage("Niepoprawny e-mail.")
-            .EmailAddress().WithMessage("Niepoprawny e-mail.")
+            .NotEmpty().WithMessage("auth.errors.invalidEmail")
+            .EmailAddress().WithMessage("auth.errors.invalidEmail")
             .MustAsync(async (email, ct) =>
                 !await context.Users.AnyAsync(
-                    u => u.Email == email.Trim().ToLowerInvariant(), ct))
-            .WithMessage("Użytkownik z takim e-mailem już istnieje.");
+                    u => u.Email.Equals(email.Trim(), StringComparison.InvariantCultureIgnoreCase), ct))
+            .WithMessage("auth.errors.emailTaken");
 
         RuleFor(x => x.PhoneNumber)
-            .Matches(@"^\d{9}$").WithMessage("Telefon musi mieć 9 cyfr.")
+            .Matches(@"^\d{9}$").WithMessage("auth.errors.invalidPhone")
             .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber));
 
         RuleFor(x => x.Password)
-            .MinimumLength(8).WithMessage("Hasło musi mieć minimum 8 znaków.");
+            .MinimumLength(8).WithMessage("auth.errors.passwordTooShort");
 
         RuleFor(x => x.ConfirmPassword)
-            .Equal(x => x.Password).WithMessage("Hasła nie są identyczne.");
+            .Equal(x => x.Password).WithMessage("auth.errors.passwordsDoNotMatch");
     }
 }

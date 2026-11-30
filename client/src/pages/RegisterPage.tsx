@@ -67,7 +67,7 @@ export default function RegisterPage() {
                         name={field.name}
                         type={field.type}
                         label={t(field.labelKey)}
-                        error={errors[field.name]}
+                        error={errors[field.name] ? t(errors[field.name]) : undefined}
                     />
                 ))}
                 {generalError && (
