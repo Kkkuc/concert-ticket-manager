@@ -5,7 +5,7 @@ import { loginUser } from "../services/authService.ts";
 import { useTranslation } from "react-i18next";
 
 const LOGIN_FIELDS = [
-    { id: "login-email", name: "email", type: "email", labelKey: "auth.email"},
+    { id: "login-email", name: "email", type: "email", labelKey: "auth.email" },
     { id: "login-password", name: "password", type: "password", labelKey: "auth.password" },
 ] as const;
 
@@ -26,7 +26,13 @@ export default function LoginPage() {
         setGeneralError(null);
         setIsSubmitting(true);
 
-        const result = await loginUser(new FormData(event.currentTarget));
+        const formData = new FormData(event.currentTarget);
+
+        const result = await loginUser({
+            email: String(formData.get("email") ?? ""),
+            password: String(formData.get("password") ?? ""),
+        });
+
         setIsSubmitting(false);
 
         if (result.ok) {

@@ -1,13 +1,32 @@
+export interface RegisterPayload {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phoneNumber?: string;
+    password: string;
+    confirmPassword: string;
+}
+
+export interface LoginPayload {
+    email: string;
+    password: string;
+}
+
 export type RegisterResult =
     | { ok: true }
     | { ok: false; validationErrors: Record<string, string> }
     | { ok: false; generalError: string };
 
-export async function registerUser(formData: FormData): Promise<RegisterResult> {
+export async function registerUser(
+    payload: RegisterPayload
+): Promise<RegisterResult> {
     try {
         const response = await fetch("/api/auth/register", {
             method: "POST",
-            body: formData,
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
         });
 
         if (response.ok) {
@@ -36,11 +55,14 @@ export type LoginResult =
     | { ok: false; credentialsError: string }
     | { ok: false; generalError: string };
 
-export async function loginUser(formData: FormData): Promise<LoginResult> {
+export async function loginUser(payload: LoginPayload): Promise<LoginResult> {
     try {
         const response = await fetch("/api/auth/login", {
             method: "POST",
-            body: formData,
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
         });
 
         if (response.status === 401) {
