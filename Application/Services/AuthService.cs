@@ -1,5 +1,6 @@
 using Application.DTOs;
 using Application.Interfaces;
+using Domain.Enums;
 using Domain.Models;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +27,18 @@ public class AuthService(
         }
 
         var user = CreateUserEntity(request);
+        
+        if (request.IsCoordinator)
+        {
+            user.Coordinator = new Coordinator
+            {
+                UserId = user.UserId,
+                OrganizationName = request.OrganizationName.Trim(),
+                Nip = request.Nip!.Trim(),
+                BankAccountNumber = request.BankAccountNumber!.Trim(),
+                IsVerified = false
+            };
+        }
 
         context.Users.Add(user);
         await context.SaveChangesAsync(cancellationToken);
