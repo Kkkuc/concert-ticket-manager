@@ -20,11 +20,27 @@
     "submittingLogin": "Logowanie...",
     "submitRegister": "Załóż konto",
     "submittingRegister": "Tworzenie konta...",
-    "accountCreated": "Konto utworzone. Możesz się zalogować."
-  },
-  "home": {
-    "greeting": "Cześć {{firstName}} {{lastName}}",
-    "title": "Strona główna"
+    "accountCreated": "Konto utworzone. Możesz się zalogować.",
+    "errors": {
+      "firstNameRequired": "Imię jest wymagane.",
+      "lastNameRequired": "Nazwisko jest wymagane.",
+      "invalidEmail": "Niepoprawny e-mail.",
+      "emailTaken": "Użytkownik z takim e-mailem już istnieje.",
+      "invalidPhone": "Telefon musi mieć 9 cyfr.",
+      "passwordTooShort": "Hasło musi mieć minimum 8 znaków.",
+      "passwordsDoNotMatch": "Hasła nie są identyczne.",
+      "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+      "serverError": "Wystąpił błąd serwera ({{status}}).",
+      "networkError": "Nie udało się połączyć z serwerem.",
+      "missingToken": "Serwer nie zwrócił tokenu JWT.",
+      "organizationNameRequired": "Nazwa organizacji jest wymagana.",
+      "organizationNameTooLong": "Nazwa organizacji nie może przekraczać 255 znaków.",
+      "nipRequired": "Numer NIP jest wymagany.",
+      "invalidNip": "Numer NIP musi składać się z 10 cyfr.",
+      "nipTaken": "Koordynator o podanym numerze NIP już istnieje.",
+      "bankAccountRequired": "Numer konta bankowego jest wymagany.",
+      "bankAccountTooLong": "Numer konta bankowego nie może przekraczać 34 znaków."
+    }
   },
   "footer": {
     "copyright": "© {{year}} System obsługi koncertów"

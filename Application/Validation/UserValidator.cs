@@ -1,37 +1,56 @@
 using Application.DTOs;
-using System.Globalization;
+using Application.Interfaces;
+using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Validation;
 
-public class UserValidator
+public class UserValidator : AbstractValidator<RegisterRequestDto>
 {
-    public Dictionary<string, string> Validate(RegisterRequest user)
+    public UserValidator(IApplicationDbContext context)
     {
-        var errors = new Dictionary<string, string>();
+        RuleFor(x => x.FirstName)
+            .NotEmpty().WithMessage("auth.errors.firstNameRequired");
 
-        if (string.IsNullOrWhiteSpace(user.FirstName))
-            errors["first_name"] = "Imię jest wymagane.";
+        RuleFor(x => x.LastName)
+            .NotEmpty().WithMessage("auth.errors.lastNameRequired");
 
-        if (string.IsNullOrWhiteSpace(user.LastName))
-            errors["last_name"] = "Nazwisko jest wymagane.";
+        RuleFor(x => x.Email)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty().WithMessage("auth.errors.invalidEmail")
+            .EmailAddress().WithMessage("auth.errors.invalidEmail")
+            .MustAsync(async (email, ct) =>
+                !await context.Users.AnyAsync(u => u.Email == email.Trim().ToLowerInvariant(), ct))
+            .WithMessage("auth.errors.emailTaken");
 
-        if (string.IsNullOrWhiteSpace(user.Email) || !user.Email.Contains('@'))
-            errors["email"] = "Niepoprawny e-mail.";
+        RuleFor(x => x.PhoneNumber)
+            .Matches(@"^\d{9}$").WithMessage("auth.errors.invalidPhone")
+            .When(x => !string.IsNullOrWhiteSpace(x.PhoneNumber));
 
-        if (!string.IsNullOrEmpty(user.PhoneNumber))
+        RuleFor(x => x.Password)
+            .MinimumLength(8).WithMessage("auth.errors.passwordTooShort");
+
+        RuleFor(x => x.ConfirmPassword)
+            .Equal(x => x.Password).WithMessage("auth.errors.passwordsDoNotMatch");
+        
+        When(x => x.IsCoordinator, () =>
         {
-            if (user.PhoneNumber.Length != 9 ||
-                !long.TryParse(user.PhoneNumber, NumberStyles.None,
-                    CultureInfo.InvariantCulture, out _))
-                errors["phone_number"] = "Telefon musi mieć 9 cyfr.";
-        }
+            RuleFor(x => x.OrganizationName)
+                .NotEmpty().WithMessage("auth.errors.organizationNameRequired")
+                .MaximumLength(255).WithMessage("auth.errors.organizationNameTooLong");
 
-        if (user.Password == null || user.Password.Length < 8)
-            errors["password"] = "Hasło musi mieć minimum 8 znaków.";
+            RuleFor(x => x.Nip)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage("auth.errors.nipRequired")
+                .Matches(@"^\d{10}$").WithMessage("auth.errors.invalidNip")
+                .MustAsync(async (nip, ct) =>
+                    !await context.Coordinators.AnyAsync(c => c.Nip == nip!.Trim(), ct))
+                .WithMessage("auth.errors.nipTaken");
 
-        if (user.Password != user.ConfirmPassword)
-            errors["confirm_password"] = "Hasła nie są identyczne.";
-
-        return errors;
+            RuleFor(x => x.BankAccountNumber)
+                .NotEmpty().WithMessage("auth.errors.bankAccountRequired")
+                .MaximumLength(34).WithMessage("auth.errors.bankAccountTooLong");
+        });
+        
     }
 }

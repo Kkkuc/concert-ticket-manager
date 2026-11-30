@@ -1,23 +1,23 @@
-import {useState, type FormEvent} from "react";
-import {useNavigate} from "react-router";
-import {FormInput} from "../components/auth/FormInput.tsx";
-import {registerUser} from "../services/authService.ts";
-import {useTranslation} from "react-i18next";
+import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router";
+import { FormInput } from "../components/auth/FormInput.tsx";
+import { registerUser, type GeneralError } from "../services/authService.ts";
+import { useTranslation } from "react-i18next";
 
 const REGISTER_FIELDS = [
-    {id: "first-name", name: "first_name", type: "text", labelKey: "auth.firstName"},
-    {id: "last-name", name: "last_name", type: "text", labelKey: "auth.lastName"},
-    {id: "register-email", name: "email", type: "email", labelKey: "auth.email"},
-    {id: "phone", name: "phone_number", type: "tel", labelKey: "auth.phone"},
-    {id: "register-password", name: "password", type: "password", labelKey: "auth.password"},
-    {id: "confirm-password", name: "confirm_password", type: "password", labelKey: "auth.confirmPassword"},
+    { id: "first-name", name: "firstName", type: "text", labelKey: "auth.firstName" },
+    { id: "last-name", name: "lastName", type: "text", labelKey: "auth.lastName" },
+    { id: "register-email", name: "email", type: "email", labelKey: "auth.email" },
+    { id: "phone", name: "phoneNumber", type: "tel", labelKey: "auth.phone" },
+    { id: "register-password", name: "password", type: "password", labelKey: "auth.password" },
+    { id: "confirm-password", name: "confirmPassword", type: "password", labelKey: "auth.confirmPassword" },
 ] as const;
 
 export default function RegisterPage() {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const [errors, setErrors] = useState<Record<string, string>>({});
-    const [generalError, setGeneralError] = useState<string | null>(null);
+    const [generalError, setGeneralError] = useState<GeneralError | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -26,12 +26,22 @@ export default function RegisterPage() {
         setGeneralError(null);
         setIsSubmitting(true);
 
-        const result = await registerUser(new FormData(event.currentTarget));
+        const formData = new FormData(event.currentTarget);
+
+        const result = await registerUser({
+            firstName: String(formData.get("firstName") ?? ""),
+            lastName: String(formData.get("lastName") ?? ""),
+            email: String(formData.get("email") ?? ""),
+            phoneNumber: String(formData.get("phoneNumber") ?? "") || undefined,
+            password: String(formData.get("password") ?? ""),
+            confirmPassword: String(formData.get("confirmPassword") ?? ""),
+        });
+
         setIsSubmitting(false);
 
         if (result.ok) {
             navigate("/login", {
-                state: {successMessage: t("auth.accountCreated")},
+                state: { successMessage: t("auth.accountCreated") },
             });
             return;
         }
@@ -45,7 +55,9 @@ export default function RegisterPage() {
 
     return (
         <>
-            <h2 className="mt-0 mb-3 text-xl font-bold">Rejestracja</h2>
+            <h2 className="mt-0 mb-3 text-xl font-bold">
+                {t("auth.registerTitle")}
+            </h2>
 
             <form onSubmit={handleSubmit} noValidate>
                 {REGISTER_FIELDS.map((field) => (
@@ -55,11 +67,14 @@ export default function RegisterPage() {
                         name={field.name}
                         type={field.type}
                         label={t(field.labelKey)}
-                        error={errors[field.name]}
+                        error={errors[field.name] ? t(errors[field.name]) : undefined}
                     />
                 ))}
+
                 {generalError && (
-                    <p className="text-red-600 text-xs mt-3">{generalError}</p>
+                    <p className="text-red-600 text-xs mt-3">
+                        {t(generalError.key, generalError.params ?? {})}
+                    </p>
                 )}
 
                 <button
