@@ -32,12 +32,15 @@
       "invalidCredentials": "Invalid email or password.",
       "serverError": "Server error ({{status}}).",
       "networkError": "Could not connect to the server.",
-      "missingToken": "Server did not return a JWT token."
+      "missingToken": "Server did not return a JWT token.",
+      "organizationNameRequired": "Organization name is required.",
+      "organizationNameTooLong": "Organization name cannot exceed 255 characters.",
+      "nipRequired": "NIP is required.",
+      "invalidNip": "NIP must be 10 digits.",
+      "nipTaken": "A coordinator with this NIP already exists.",
+      "bankAccountRequired": "Bank account number is required.",
+      "bankAccountTooLong": "Bank account number cannot exceed 34 characters."
     }
-  },
-  "home": {
-    "greeting": "Hello {{firstName}} {{lastName}}",
-    "title": "Home page"
   },
   "footer": {
     "copyright": "© {{year}} Concert Ticket Manager"
