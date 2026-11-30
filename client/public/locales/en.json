@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "systemTitle": "Concert Ticket Manager",
+    "login": "Log in",
+    "register": "Sign up",
+    "myAccount": "My account",
+    "logout": "Log out"
+  },
+  "auth": {
+    "systemTitle": "Concert Ticket Manager",
+    "loginTitle": "Log in",
+    "registerTitle": "Register",
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone (optional)",
+    "confirmPassword": "Confirm password",
+    "submitLogin": "Log in",
+    "submittingLogin": "Logging in...",
+    "submitRegister": "Create account",
+    "submittingRegister": "Creating account...",
+    "accountCreated": "Account created. You can now log in.",
+    "errors": {
+      "firstNameRequired": "First name is required.",
+      "lastNameRequired": "Last name is required.",
+      "invalidEmail": "Invalid email address.",
+      "emailTaken": "A user with this email already exists.",
+      "invalidPhone": "Phone number must be 9 digits.",
+      "passwordTooShort": "Password must be at least 8 characters long.",
+      "passwordsDoNotMatch": "Passwords do not match.",
+      "invalidCredentials": "Invalid email or password.",
+      "serverError": "Server error ({{status}}).",
+      "networkError": "Could not connect to the server.",
+      "missingToken": "Server did not return a JWT token.",
+      "organizationNameRequired": "Organization name is required.",
+      "organizationNameTooLong": "Organization name cannot exceed 255 characters.",
+      "nipRequired": "NIP is required.",
+      "invalidNip": "NIP must be 10 digits.",
+      "nipTaken": "A coordinator with this NIP already exists.",
+      "bankAccountRequired": "Bank account number is required.",
+      "bankAccountTooLong": "Bank account number cannot exceed 34 characters."
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} Concert Ticket Manager"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home page"
+  }
+}

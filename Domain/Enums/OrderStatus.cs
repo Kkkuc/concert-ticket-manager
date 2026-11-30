@@ -1,6 +1,6 @@
 namespace Domain.Enums;
 
-public enum OderStatus
+public enum OrderStatus
 {
     PendingPayment, Paid, Cancelled, Expired
 }
