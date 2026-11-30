@@ -1,3 +1,6 @@
+import axios from "axios";
+import { apiClient } from "../api/apiClient.ts";
+
 export interface RegisterPayload {
     firstName: string;
     lastName: string;
@@ -12,88 +15,84 @@ export interface LoginPayload {
     password: string;
 }
 
+export interface CurrentUser {
+    userId: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    role: string;
+}
+
+export interface GeneralError {
+    key: string;
+    params?: Record<string, unknown>;
+}
+
 export type RegisterResult =
     | { ok: true }
     | { ok: false; validationErrors: Record<string, string> }
-    | { ok: false; generalError: string };
+    | { ok: false; generalError: GeneralError };
+
+export type LoginResult =
+    | { ok: true }
+    | { ok: false; credentialsError: string }
+    | { ok: false; generalError: GeneralError };
+
+function mapGeneralError(error: unknown): GeneralError {
+    if (axios.isAxiosError(error) && error.response) {
+        return {
+            key: "auth.errors.serverError",
+            params: { status: error.response.status },
+        };
+    }
+
+    return { key: "auth.errors.networkError" };
+}
 
 export async function registerUser(
     payload: RegisterPayload
 ): Promise<RegisterResult> {
     try {
-        const response = await fetch("/api/auth/register", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(payload),
-        });
-
-        if (response.ok) {
-            return { ok: true };
-        }
-
-        if (response.status === 422) {
-            const validationErrors = await response.json();
-            return { ok: false, validationErrors };
-        }
-
-        return {
-            ok: false,
-            generalError: `Wystąpił błąd serwera (${response.status}).`,
-        };
-    } catch {
-        return {
-            ok: false,
-            generalError: "Nie udało się połączyć z serwerem.",
-        };
-    }
-}
-
-export type LoginResult =
-    | { ok: true; token: string }
-    | { ok: false; credentialsError: string }
-    | { ok: false; generalError: string };
-
-export async function loginUser(payload: LoginPayload): Promise<LoginResult> {
-    try {
-        const response = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(payload),
-        });
-
-        if (response.status === 401) {
-            const result = await response.json();
+        await apiClient.post("/auth/register", payload);
+        return { ok: true };
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 422) {
             return {
                 ok: false,
-                credentialsError: result.error ?? "Nieprawidłowy e-mail lub hasło.",
+                validationErrors: error.response.data as Record<string, string>,
             };
         }
 
-        if (response.ok) {
-            const result = await response.json();
+        return { ok: false, generalError: mapGeneralError(error) };
+    }
+}
 
-            if (!result.token) {
-                return {
-                    ok: false,
-                    generalError: "Serwer nie zwrócił tokenu JWT.",
-                };
-            }
-
-            return { ok: true, token: result.token };
+export async function loginUser(payload: LoginPayload): Promise<LoginResult> {
+    try {
+        await apiClient.post("/auth/login", payload);
+        return { ok: true };
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 401) {
+            return {
+                ok: false,
+                credentialsError:
+                    error.response.data?.error ?? "auth.errors.invalidCredentials",
+            };
         }
 
-        return {
-            ok: false,
-            generalError: `Wystąpił błąd serwera (${response.status}).`,
-        };
+        return { ok: false, generalError: mapGeneralError(error) };
+    }
+}
+
+export async function logoutUser(): Promise<void> {
+    await apiClient.post("/auth/logout");
+}
+
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+    try {
+        const { data } = await apiClient.get<CurrentUser>("/auth/me");
+        return data;
     } catch {
-        return {
-            ok: false,
-            generalError: "Nie udało się połączyć z serwerem.",
-        };
+        return null;
     }
 }

@@ -1,25 +1,42 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
 import { NavbarButton, type NavbarButtonInterface } from "./NavbarButton.tsx";
 import { useTranslation } from "react-i18next";
 import { UserMenu } from "./UserMenu.tsx";
+import { getCurrentUser, logoutUser } from "../../services/authService.ts";
 
 export default function Navbar() {
     const { t } = useTranslation();
     const navigate = useNavigate();
-    const [isLoggedIn, setIsLoggedIn] = useState(() =>
-        Boolean(localStorage.getItem("token"))
-    );
+    const location = useLocation();
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        getCurrentUser().then((user) => {
+            if (isMounted) {
+                setIsLoggedIn(user !== null);
+            }
+        });
+
+        return () => {
+            isMounted = false;
+        };
+    }, [location.pathname]);
 
     const buttons: NavbarButtonInterface[] = [
         { id: 0, to: "/login", text: t("nav.login") },
         { id: 1, to: "/register", text: t("nav.register"), variant: "primary" },
     ];
 
-    function handleLogout() {
-        localStorage.removeItem("token");
-        setIsLoggedIn(false);
-        navigate("/login");
+    async function handleLogout() {
+        try {
+            await logoutUser();
+        } finally {
+            setIsLoggedIn(false);
+            navigate("/login");
+        }
     }
 
     return (

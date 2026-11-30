@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { FormInput } from "../components/auth/FormInput.tsx";
-import { loginUser } from "../services/authService.ts";
+import { loginUser, type GeneralError } from "../services/authService.ts";
 import { useTranslation } from "react-i18next";
 
 const LOGIN_FIELDS = [
@@ -17,7 +17,7 @@ export default function LoginPage() {
         ?.successMessage;
 
     const [passwordError, setPasswordError] = useState<string | undefined>();
-    const [generalError, setGeneralError] = useState<string | null>(null);
+    const [generalError, setGeneralError] = useState<GeneralError | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -36,7 +36,6 @@ export default function LoginPage() {
         setIsSubmitting(false);
 
         if (result.ok) {
-            localStorage.setItem("token", result.token);
             navigate("/");
             return;
         }
@@ -71,7 +70,9 @@ export default function LoginPage() {
                 ))}
 
                 {generalError && (
-                    <p className="text-red-600 text-xs mt-3">{generalError}</p>
+                    <p className="text-red-600 text-xs mt-3">
+                        {t(generalError.key, generalError.params ?? {})}
+                    </p>
                 )}
 
                 {successMessage && !passwordError && !generalError && (

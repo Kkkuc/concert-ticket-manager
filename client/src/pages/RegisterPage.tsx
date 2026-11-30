@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { FormInput } from "../components/auth/FormInput.tsx";
-import { registerUser } from "../services/authService.ts";
+import { registerUser, type GeneralError } from "../services/authService.ts";
 import { useTranslation } from "react-i18next";
 
 const REGISTER_FIELDS = [
@@ -17,7 +17,7 @@ export default function RegisterPage() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [errors, setErrors] = useState<Record<string, string>>({});
-    const [generalError, setGeneralError] = useState<string | null>(null);
+    const [generalError, setGeneralError] = useState<GeneralError | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -56,7 +56,7 @@ export default function RegisterPage() {
     return (
         <>
             <h2 className="mt-0 mb-3 text-xl font-bold">
-                {t("auth.registerTitle", "Rejestracja")}
+                {t("auth.registerTitle")}
             </h2>
 
             <form onSubmit={handleSubmit} noValidate>
@@ -70,8 +70,11 @@ export default function RegisterPage() {
                         error={errors[field.name] ? t(errors[field.name]) : undefined}
                     />
                 ))}
+
                 {generalError && (
-                    <p className="text-red-600 text-xs mt-3">{generalError}</p>
+                    <p className="text-red-600 text-xs mt-3">
+                        {t(generalError.key, generalError.params ?? {})}
+                    </p>
                 )}
 
                 <button
