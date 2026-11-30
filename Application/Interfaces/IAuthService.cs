@@ -5,11 +5,10 @@ namespace Application.Interfaces;
 public interface IAuthService
 {
     Task<Dictionary<string, string>?> RegisterAsync(
-        RegisterRequestDto requestDto,
+        RegisterRequestDto request,
         CancellationToken cancellationToken = default);
 
     Task<string?> LoginAsync(
-        string email,
-        string password,
+        LoginRequestDto request,
         CancellationToken cancellationToken = default);
 }

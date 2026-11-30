@@ -25,10 +25,7 @@ public class AuthController(IAuthService authService) : ControllerBase
         LoginRequestDto request,
         CancellationToken cancellationToken)
     {
-        var token = await authService.LoginAsync(
-            request.Email,
-            request.Password,
-            cancellationToken);
+        var token = await authService.LoginAsync(request, cancellationToken);
 
         return token is null
             ? Unauthorized(new { error = "Nieprawidłowy e-mail lub hasło." })

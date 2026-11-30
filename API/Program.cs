@@ -1,5 +1,6 @@
 using Application.Interfaces;
 using Application.Services;
+using Application.Validation;
 using Domain.Models;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -12,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 
+builder.Services.AddScoped<IUserValidator, UserValidator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
