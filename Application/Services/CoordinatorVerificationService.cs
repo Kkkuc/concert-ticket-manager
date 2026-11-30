@@ -24,5 +24,19 @@ public class CoordinatorVerificationService(IApplicationDbContext context) : ICo
             .ToListAsync();
         return pending;
     }
+
+    public async Task<bool> ApproveAsync(Guid id)
+    {
+        var pendingCoordinator = await context.Coordinators
+            .Include(c => c.User)
+            .FirstOrDefaultAsync( c=> c.IsVerified == false);
+        
+        pendingCoordinator.IsVerified = true;
+        pendingCoordinator.VerifiedAt = DateTime.UtcNow;
+        pendingCoordinator.User.Role = "COORDINATOR";
+        
+        await context.SaveChangesAsync();
+        return true;
+    }
     
 }
