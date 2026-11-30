@@ -20,8 +20,10 @@ public class UserValidator : AbstractValidator<RegisterRequestDto>
             .NotEmpty().WithMessage("auth.errors.invalidEmail")
             .EmailAddress().WithMessage("auth.errors.invalidEmail")
             .MustAsync(async (email, ct) =>
-                !await context.Users.AnyAsync(
-                    u => u.Email.Equals(email.Trim(), StringComparison.InvariantCultureIgnoreCase), ct))
+            {
+                var normalizedEmail = email.Trim().ToLowerInvariant();
+                return !await context.Users.AnyAsync(u => u.Email == normalizedEmail, ct);
+            })
             .WithMessage("auth.errors.emailTaken");
 
         RuleFor(x => x.PhoneNumber)
