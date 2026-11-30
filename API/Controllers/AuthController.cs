@@ -1,19 +1,19 @@
 using Application.DTOs;
-using Application.Services;
+using Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(AuthService authService) : ControllerBase
+public class AuthController(IAuthService authService) : ControllerBase
 {
     [HttpPost("register")]
-    public async Task<IActionResult> Register()
+    public async Task<IActionResult> Register(CancellationToken cancellationToken)
     {
-        var form = await Request.ReadFormAsync();
+        var form = await Request.ReadFormAsync(cancellationToken);
 
-        var request = new RegisterRequest
+        var request = new RegisterRequestDto
         {
             FirstName = form["first_name"].ToString(),
             LastName = form["last_name"].ToString(),
@@ -23,7 +23,7 @@ public class AuthController(AuthService authService) : ControllerBase
             ConfirmPassword = form["confirm_password"].ToString()
         };
 
-        var errors = await authService.RegisterAsync(request);
+        var errors = await authService.RegisterAsync(request, cancellationToken);
 
         if (errors != null)
             return UnprocessableEntity(errors);
@@ -32,13 +32,14 @@ public class AuthController(AuthService authService) : ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login()
+    public async Task<IActionResult> Login(CancellationToken cancellationToken)
     {
-        var form = await Request.ReadFormAsync();
+        var form = await Request.ReadFormAsync(cancellationToken);
 
         var token = await authService.LoginAsync(
             form["email"].ToString(),
-            form["password"].ToString());
+            form["password"].ToString(),
+            cancellationToken);
 
         if (token == null)
         {

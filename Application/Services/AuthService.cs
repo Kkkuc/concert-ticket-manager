@@ -3,25 +3,26 @@ using Application.Interfaces;
 using Application.Validation;
 using Domain.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
 
 public class AuthService(
-    IUserRepository users,
+    IApplicationDbContext context,
     ITokenService tokens,
-    IPasswordHasher<User> passwordHasher)
+    IPasswordHasher<User> passwordHasher) : IAuthService
 {
     public async Task<Dictionary<string, string>?> RegisterAsync(
-        RegisterRequest request)
+        RegisterRequestDto requestDto,
+        CancellationToken cancellationToken = default)
     {
-        var errors = new UserValidator().Validate(request);
-
+        var errors = new UserValidator().Validate(requestDto);
         if (errors.Count > 0)
             return errors;
 
-        var email = request.Email.Trim().ToLowerInvariant();
+        var email = requestDto.Email.Trim().ToLowerInvariant();
 
-        if (await users.EmailExistsAsync(email))
+        if (await context.Users.AnyAsync(u => u.Email == email, cancellationToken))
         {
             return new Dictionary<string, string>
             {
@@ -32,31 +33,37 @@ public class AuthService(
         var user = new User
         {
             UserId = Guid.NewGuid(),
-            FirstName = request.FirstName.Trim(),
-            LastName = request.LastName.Trim(),
+            FirstName = requestDto.FirstName.Trim(),
+            LastName = requestDto.LastName.Trim(),
             Email = email,
-            PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
-                ? null : request.PhoneNumber,
+            PhoneNumber = string.IsNullOrWhiteSpace(requestDto.PhoneNumber)
+                ? null
+                : requestDto.PhoneNumber.Trim(),
             PasswordHash = string.Empty,
             Role = "USER",
             CreatedAt = DateTime.UtcNow
         };
 
-        user.PasswordHash =
-            passwordHasher.HashPassword(user, request.Password);
+        user.PasswordHash = passwordHasher.HashPassword(user, requestDto.Password);
 
-        await users.AddAsync(user);
+        context.Users.Add(user);
+        await context.SaveChangesAsync(cancellationToken);
 
         return null;
     }
 
-    public async Task<string?> LoginAsync(string email, string password)
+    public async Task<string?> LoginAsync(
+        string email,
+        string password,
+        CancellationToken cancellationToken = default)
     {
-        email = email.Trim().ToLowerInvariant();
+        var normalizedEmail = email.Trim().ToLowerInvariant();
 
-        var user = await users.GetByEmailAsync(email);
+        var user = await context.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Email == normalizedEmail, cancellationToken);
 
-        if (user == null)
+        if (user is null)
             return null;
 
         var result = passwordHasher.VerifyHashedPassword(

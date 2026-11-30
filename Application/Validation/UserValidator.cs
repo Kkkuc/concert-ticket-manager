@@ -5,7 +5,7 @@ namespace Application.Validation;
 
 public class UserValidator
 {
-    public Dictionary<string, string> Validate(RegisterRequest user)
+    public Dictionary<string, string> Validate(RegisterRequestDto user)
     {
         var errors = new Dictionary<string, string>();
 
