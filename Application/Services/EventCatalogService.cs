@@ -8,48 +8,62 @@ namespace Application.Services;
 
 public class EventCatalogService(IApplicationDbContext context) : IEventCatalogService
 {
-    public Task<PagedResultDto<EventListItemDto>> GetEventsAsync(
+    public async Task<PagedResultDto<EventListItemDto>> GetEventsAsync(
         EventListRequestDto request,
         CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        var pageSize = Math.Clamp(request.PageSize, 1, EventListRequestDto.MaxPageSize);
+        var page = Math.Clamp(request.Page, 1, int.MaxValue / pageSize);
+
+        var events = UpcomingEvents()
+            .FilterByCity(request.City)
+            .FilterByCategory(request.Category)
+            .Search(request.Search);
+
+        var totalCount = await events.CountAsync(cancellationToken);
+
+        var items = await events
+            .SortByDate(request.Sort)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListItems()
+            .ToListAsync(cancellationToken);
+
+        return new PagedResultDto<EventListItemDto>
+        {
+            Items = items,
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = totalCount
+        };
     }
 
-    public Task<EventDetailsDto?> GetEventDetailsAsync(
+    public async Task<EventDetailsDto?> GetEventDetailsAsync(
         Guid eventId,
         CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException();
+        return await PublishedEvents()
+            .Where(e => e.EventId == eventId)
+            .ToDetails()
+            .SingleOrDefaultAsync(cancellationToken);
     }
 
     public async Task<EventFiltersDto> GetFiltersAsync(
         CancellationToken cancellationToken = default)
     {
-        var cities = await UpcomingPublishedEvents()
-            .Select(e => e.EventVenue.City)
-            .Distinct()
-            .OrderBy(city => city)
-            .ToListAsync(cancellationToken);
-
-        var categories = await UpcomingPublishedEvents()
-            .Select(e => e.Category)
-            .Distinct()
-            .OrderBy(category => category)
-            .ToListAsync(cancellationToken);
+        var cities = UpcomingEvents().Select(e => e.EventVenue.City);
+        var categories = UpcomingEvents().Select(e => e.Category);
 
         return new EventFiltersDto
         {
-            Cities = cities,
-            Categories = categories
+            Cities = await cities.Distinct().OrderBy(c => c).ToListAsync(cancellationToken),
+            Categories = await categories.Distinct().OrderBy(c => c).ToListAsync(cancellationToken)
         };
     }
 
-    private IQueryable<Event> UpcomingPublishedEvents()
-    {
-        var now = DateTime.UtcNow;
+    private IQueryable<Event> PublishedEvents() =>
+        context.Events.AsNoTracking().Where(e => e.Status == EventStatus.Published);
 
-        return context.Events
-            .AsNoTracking()
-            .Where(e => e.Status == EventStatus.Published && e.StartAt > now);
-    }
+    private IQueryable<Event> UpcomingEvents() =>
+        PublishedEvents().Where(e => e.StartAt > DateTime.UtcNow);
 }
