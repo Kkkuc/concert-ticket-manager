@@ -9,5 +9,5 @@ public class EventListRequestDto
     public string? City { get; init; }
     public string? Category { get; init; }
     public string? Search { get; init; }
-    public string Sort { get; init; } = "asc";
+    public string? Sort { get; init; } = "asc";
 }
