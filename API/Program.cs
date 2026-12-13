@@ -20,6 +20,7 @@ builder.Services.AddScoped<IHomeService, HomeService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<ICoordinatorVerificationService, CoordinatorVerificationService>();
+builder.Services.AddScoped<IEventCatalogService, EventCatalogService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
