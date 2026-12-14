@@ -1,5 +1,6 @@
 ﻿using Application.DTOs;
 using Application.Interfaces;
+using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
@@ -33,7 +34,7 @@ public class CoordinatorVerificationService(IApplicationDbContext context) : ICo
         
         pendingCoordinator.IsVerified = true;
         pendingCoordinator.VerifiedAt = DateTime.UtcNow;
-        pendingCoordinator.User.Role = "COORDINATOR";
+        pendingCoordinator.User.Role = UserRole.Coordinator;
         
         await context.SaveChangesAsync();
         return true;

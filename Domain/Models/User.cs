@@ -1,3 +1,5 @@
+using Domain.Enums;
+
 namespace Domain.Models;
 
 public class User
@@ -8,7 +10,7 @@ public class User
     public string Email { get; set; } = string.Empty;
     public string? PhoneNumber { get; set; }
     public string PasswordHash { get; set; } = string.Empty;
-    public string Role { get; set; } = "USER";
+    public UserRole Role { get; set; } = UserRole.Client;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public bool IsBlocked { get; set; } = false;
     

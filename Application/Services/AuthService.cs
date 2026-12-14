@@ -85,7 +85,7 @@ public class AuthService(
             PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
                 ? null
                 : request.PhoneNumber.Trim(),
-            Role = "USER",
+            Role = UserRole.Client,
             CreatedAt = DateTime.UtcNow
         };
 

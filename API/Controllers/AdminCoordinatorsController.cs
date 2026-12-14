@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Application.Interfaces;
+using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 
 namespace API.Controllers;
@@ -7,7 +8,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("api/admin/coordinators")]
-[Authorize(Roles = "ADMIN")]
+[Authorize(Roles = nameof(UserRole.Admin))]
 public class AdminCoordinatorsController(ICoordinatorVerificationService service) : ControllerBase
 {
     [HttpGet]

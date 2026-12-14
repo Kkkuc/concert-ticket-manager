@@ -686,7 +686,7 @@ namespace Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAdd()
                         .HasColumnType("text")
-                        .HasDefaultValue("USER")
+                        .HasDefaultValue("Client")
                         .HasColumnName("role");
 
                     b.HasKey("UserId");
