@@ -8,6 +8,10 @@ export interface RegisterPayload {
     phoneNumber?: string;
     password: string;
     confirmPassword: string;
+    isCoordinator: boolean;
+    organizationName?: string;
+    nip?: string;
+    bankAccountNumber?: string;
 }
 
 export interface LoginPayload {

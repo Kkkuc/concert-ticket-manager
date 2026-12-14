@@ -18,6 +18,10 @@ public class AuthService(
         RegisterRequestDto request,
         CancellationToken cancellationToken = default)
     {
+        
+        Console.WriteLine($"IsCoordinator: {request.IsCoordinator}");
+        Console.WriteLine($"BankAccountNumber length: {request.BankAccountNumber?.Length ?? 0}");
+        
         var validationResult = await validator.ValidateAsync(request, cancellationToken);
         if (!validationResult.IsValid)
         {
