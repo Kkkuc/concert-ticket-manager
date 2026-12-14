@@ -21,6 +21,10 @@
     "submitRegister": "Załóż konto",
     "submittingRegister": "Tworzenie konta...",
     "accountCreated": "Konto utworzone. Możesz się zalogować.",
+    "isCoordinator": "Chcę zostać koordynatorem",
+    "organizationName": "Nazwa organizacji",
+    "nip": "NIP",
+    "bankAccountNumber": "Numer konta bankowego",
     "errors": {
       "firstNameRequired": "Imię jest wymagane.",
       "lastNameRequired": "Nazwisko jest wymagane.",
