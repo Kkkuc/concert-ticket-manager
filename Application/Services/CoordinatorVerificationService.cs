@@ -30,7 +30,12 @@ public class CoordinatorVerificationService(IApplicationDbContext context) : ICo
     {
         var pendingCoordinator = await context.Coordinators
             .Include(c => c.User)
-            .FirstOrDefaultAsync( c=> c.IsVerified == false);
+            .FirstOrDefaultAsync( c=> c.UserId ==id && c.IsVerified == false);
+
+        if (pendingCoordinator == null)
+        {
+            return false;
+        }
         
         pendingCoordinator.IsVerified = true;
         pendingCoordinator.VerifiedAt = DateTime.UtcNow;

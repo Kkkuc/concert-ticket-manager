@@ -8,7 +8,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("api/admin/coordinators")]
-[Authorize(Roles = nameof(UserRole.Admin))]
+[Authorize(Roles = nameof(UserRole.Admin) + "," + nameof(UserRole.Operator))]
 public class AdminCoordinatorsController(ICoordinatorVerificationService service) : ControllerBase
 {
     [HttpGet]
