@@ -44,5 +44,24 @@ public class CoordinatorVerificationService(IApplicationDbContext context) : ICo
         await context.SaveChangesAsync();
         return true;
     }
-    
+
+
+    public async Task<bool> RejectAsync(Guid id , string reason)
+    {
+        var pendingCoordinator = await context.Coordinators
+            .FirstOrDefaultAsync(c => c.UserId == id 
+                                      && c.IsVerified == false 
+                                      && c.RejectedAt == null);
+        
+        if (pendingCoordinator == null)
+        {
+            return false;
+        }
+        
+        pendingCoordinator.RejectedAt = DateTime.UtcNow;
+        pendingCoordinator.RejectionReason = reason;
+        
+        await context.SaveChangesAsync();
+        return true;
+    }
 }

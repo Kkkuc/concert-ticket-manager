@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Application.DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Application.Interfaces;
 using Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -28,6 +29,19 @@ public class AdminCoordinatorsController(ICoordinatorVerificationService service
             return NotFound();
         }
 
+        return NoContent();
+    }
+
+    [HttpPost("{userId}/reject")]
+    public async Task<IActionResult> Reject(Guid userId, RejectCoordinatorRequestDto request)
+    {
+        var successReject = await service.RejectAsync(userId, request.Reason);
+
+        if (!successReject)
+        {
+            return NotFound();
+        }
+        
         return NoContent();
     }
 }
