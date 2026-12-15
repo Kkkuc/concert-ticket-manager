@@ -10,7 +10,7 @@ import {EventMainInfo} from "../components/events/details/description/first-sect
 import {EventDescriptionSection} from "../components/events/details/description/second-section/EventDescriptionSection.tsx";
 import {EventArtistsSection} from "../components/events/details/artist/EventArtistSection.tsx";
 import {EventVenueCard} from "../components/events/details/EventVenueCard.tsx";
-import {EventTicketPoolsSection} from "../components/events/details/EventTicketPoolsSection.tsx";
+import {EventTicketPoolsSection} from "../components/events/details/ticket/EventTicketPoolsSection.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
