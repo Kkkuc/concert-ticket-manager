@@ -9,7 +9,10 @@ export function EventBackButton() {
     const { t } = useTranslation();
 
     const handleBack = () => {
-        if (window.history.length > 1) {
+        const hasInternalHistory =
+            typeof window.history.state?.idx === "number" && window.history.state.idx > 0;
+
+        if (hasInternalHistory) {
             navigate(-1);
         } else {
             navigate("/events");
