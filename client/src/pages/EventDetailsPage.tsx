@@ -6,6 +6,7 @@ import {getEventDetails} from "../services/eventService.ts";
 import type {EventDetails} from "../types/event-details.types.ts";
 import {EventThumbnail} from "../components/events/main-page/EventThumbnail.tsx";
 import {EventBackButton} from "../components/events/details/EventBackButton.tsx";
+import {EventMainInfo} from "../components/events/details/EventMainInfo.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -55,7 +56,7 @@ export default function EventDetailsPage() {
 
             <div className={topSectionClass}>
                 <EventThumbnail imageUrl={event.imageUrl} alt={event.title}/>
-                placeholder
+                <EventMainInfo event={event}/>
             </div>
 
             <div className={bottomSectionClass}>
