@@ -13,7 +13,7 @@ export function EventResetButton({ visible, onClick }: EventResetButtonProps) {
     if (!visible) return null;
 
     return (
-        <button type="button" onClick={onClick} title={t("events.clearFilters")} className={buttonClass}>
+        <button type="button" onClick={onClick} title={t("events.filters.clearFilters")} className={buttonClass}>
             ✕
         </button>
     );

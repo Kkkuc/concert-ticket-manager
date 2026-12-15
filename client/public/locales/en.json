@@ -52,9 +52,21 @@
   },
   "events": {
     "title": "Events",
-    "loading": "Loading events...",
-    "emptyState": "No incoming events.",
-    "priceFrom": "from {{price}}",
-    "noPools": "No pools"
+    "list": {
+      "loading": "Loading events...",
+      "emptyState": "No incoming events."
+    },
+    "filters": {
+      "searchPlaceholder": "Search event, artist or venue...",
+      "allCities": "All cities",
+      "allCategories": "All categories",
+      "sortAsc": "Date: soonest first",
+      "sortDesc": "Date: latest first",
+      "clearFilters": "Clear filters"
+    },
+    "price": {
+      "from": "from {{price}}",
+      "noPools": "No pools"
+    }
   }
 }

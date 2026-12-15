@@ -16,7 +16,7 @@ export function EventSearchInput({ value, onChange }: EventSearchInputProps) {
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder={t("events.searchPlaceholder")}
+            placeholder={t("events.filters.searchPlaceholder")}
             className={inputClass}
         />
     );

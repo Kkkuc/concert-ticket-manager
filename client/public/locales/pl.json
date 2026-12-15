@@ -52,9 +52,21 @@
   },
   "events": {
     "title": "Wydarzenia",
-    "loading": "Ładowanie wydarzeń...",
-    "emptyState": "Brak nadchodzących wydarzeń.",
-    "priceFrom": "od {{price}}",
-    "noPools": "Brak biletów"
+    "list": {
+      "loading": "Ładowanie wydarzeń...",
+      "emptyState": "Brak nadchodzących wydarzeń."
+    },
+    "filters": {
+      "searchPlaceholder": "Szukaj wydarzenia, artysty lub miejsca...",
+      "allCities": "Wszystkie miasta",
+      "allCategories": "Wszystkie kategorie",
+      "sortAsc": "Data: od najbliższych",
+      "sortDesc": "Data: od najdalszych",
+      "clearFilters": "Wyczyść filtry"
+    },
+    "price": {
+      "from": "od {{price}}",
+      "noPools": "Brak biletów"
+    }
   }
 }

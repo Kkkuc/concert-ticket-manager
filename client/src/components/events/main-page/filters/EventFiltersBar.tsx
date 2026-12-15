@@ -32,14 +32,14 @@ export function EventFiltersBar(props: EventFiltersBarProps) {
             <EventFilterSelect
                 value={props.city}
                 options={props.filters.cities.map((c) => ({ value: c, label: c }))}
-                placeholder={t("events.allCities")}
+                placeholder={t("events.filters.allCities")}
                 onChange={props.onCityChange}
             />
 
             <EventFilterSelect
                 value={props.category}
                 options={props.filters.categories.map((c) => ({ value: c, label: c }))}
-                placeholder={t("events.allCategories")}
+                placeholder={t("events.filters.allCategories")}
                 onChange={props.onCategoryChange}
             />
 
@@ -47,8 +47,8 @@ export function EventFiltersBar(props: EventFiltersBarProps) {
                 <EventFilterSelect
                     value={props.sort}
                     options={[
-                        { value: "asc", label: t("events.sortAsc") },
-                        { value: "desc", label: t("events.sortDesc") },
+                        { value: "asc", label: t("events.filters.sortAsc") },
+                        { value: "desc", label: t("events.filters.sortDesc") },
                     ]}
                     onChange={(val) => props.onSortChange(val as "asc" | "desc")}
                 />
