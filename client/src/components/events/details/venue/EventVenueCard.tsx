@@ -1,7 +1,8 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { EventVenue } from "../../../types/event-details.types.ts";
-import { EventThumbnail } from "../main-page/EventThumbnail.tsx";
+import type { EventVenue } from "../../../../types/event-details.types.ts";
+import { EventThumbnail } from "../../main-page/EventThumbnail.tsx";
+import {EventVenueCardDescription} from "./EventVenueCardDescription.tsx";
 
 export interface EventVenueCardProps {
     venue: EventVenue;
@@ -14,9 +15,6 @@ export function EventVenueCard({ venue }: EventVenueCardProps) {
     const headingClass = "text-base font-bold text-[#222] mb-3";
     const cardLinkClass =
         "flex-1 group flex flex-col border border-[#eee] rounded-[3px] overflow-hidden transition-colors hover:border-[#bbb]";
-    const bodyClass = "p-4";
-    const nameClass = "text-sm font-bold text-[#222] group-hover:underline";
-    const addressClass = "text-xs text-[#555] mt-1";
 
     return (
         <section className={sectionClass}>
@@ -29,12 +27,7 @@ export function EventVenueCard({ venue }: EventVenueCardProps) {
                     fallbackUrl="/stadion-thumbnail-placeholder.jpg"
                 />
 
-                <div className={bodyClass}>
-                    <p className={nameClass}>{venue.name}</p>
-                    <p className={addressClass}>
-                        {venue.address}, {venue.city}
-                    </p>
-                </div>
+                <EventVenueCardDescription name={venue.name} address={venue.address} city={venue.city} />
             </Link>
         </section>
     );

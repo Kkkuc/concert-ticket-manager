@@ -9,7 +9,7 @@ import {EventBackButton} from "../components/events/details/EventBackButton.tsx"
 import {EventMainInfo} from "../components/events/details/description/first-section/EventMainInfo.tsx";
 import {EventDescriptionSection} from "../components/events/details/description/second-section/EventDescriptionSection.tsx";
 import {EventArtistsSection} from "../components/events/details/artist/EventArtistSection.tsx";
-import {EventVenueCard} from "../components/events/details/EventVenueCard.tsx";
+import {EventVenueCard} from "../components/events/details/venue/EventVenueCard.tsx";
 import {EventTicketPoolsSection} from "../components/events/details/ticket/EventTicketPoolsSection.tsx";
 import {EventDetailsTitle} from "../components/events/details/EventDetailsTitle.tsx";
 
