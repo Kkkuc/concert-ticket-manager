@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import type { EventListItem } from "../../types/event.types.ts";
-import { EventThumbnail } from "./mainPage/EventThumbnail.tsx";
-import { EventShortDescription } from "./mainPage/EventShortDescription.tsx";
+import { EventThumbnail } from "./main-page/EventThumbnail.tsx";
+import { EventShortDescription } from "./main-page/EventShortDescription.tsx";
 
 export interface EventCardProps {
     event: EventListItem;
