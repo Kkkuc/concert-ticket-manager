@@ -33,4 +33,14 @@ public class AdminVenuesController(IEventVenueService service) : ControllerBase
         
         return Ok(venue);
     }
+    
+    [HttpPatch("{venueId:guid}")]
+    public async Task<IActionResult> ChangeIsActiveAsync(Guid venueId)
+    {
+        var updated = await service.ChangeIsActiveAsync(venueId);
+        
+        if(!updated)
+            return NotFound();
+        return Ok(updated);
+    }
 }

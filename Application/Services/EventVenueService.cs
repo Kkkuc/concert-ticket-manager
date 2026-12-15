@@ -112,4 +112,17 @@ public class EventVenueService(IApplicationDbContext context) : IEventVenueServi
             }).ToList()
         };
     }
+
+    public async Task<bool> ChangeIsActiveAsync(Guid venueId)
+    {
+        var venue = await context.Venues
+            .FirstOrDefaultAsync(v => v.EventVenueId == venueId);
+
+       if (venue is null)
+           return false;
+
+       venue.IsActive = !venue.IsActive;
+       await context.SaveChangesAsync();
+       return true;
+    }
 }
