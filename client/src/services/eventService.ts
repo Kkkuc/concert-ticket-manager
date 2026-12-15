@@ -5,6 +5,7 @@ import type {
     EventListRequest,
     PagedResult,
 } from "../types/event.types.ts";
+import type {EventDetails} from "../types/event-details.types.ts";
 
 export async function getEvents(
     params: EventListRequest = {},
@@ -23,5 +24,13 @@ export async function getEvents(
 
 export async function getEventFilters(signal?: AbortSignal): Promise<EventFilters> {
     const { data } = await apiClient.get<EventFilters>("/events/filters", { signal });
+    return data;
+}
+
+export async function getEventDetails(
+    eventId: string,
+    signal?: AbortSignal
+): Promise<EventDetails> {
+    const { data } = await apiClient.get<EventDetails>(`/events/${eventId}`, { signal });
     return data;
 }
