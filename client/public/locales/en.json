@@ -69,6 +69,10 @@
     "price": {
       "from": "from {{price}}",
       "noPools": "No pools"
+    },
+    "details": {
+      "backToList": "Back to events",
+
     }
   }
 }

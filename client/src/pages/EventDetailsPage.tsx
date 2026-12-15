@@ -5,6 +5,7 @@ import axios from "axios";
 import {getEventDetails} from "../services/eventService.ts";
 import type {EventDetails} from "../types/event-details.types.ts";
 import {EventThumbnail} from "../components/events/main-page/EventThumbnail.tsx";
+import {EventBackButton} from "../components/events/details/EventBackButton.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -50,13 +51,15 @@ export default function EventDetailsPage() {
 
     return (
         <div>
+            <EventBackButton/>
+
             <div className={topSectionClass}>
                 <EventThumbnail imageUrl={event.imageUrl} alt={event.title}/>
-                opis
+                placeholder
             </div>
 
             <div className={bottomSectionClass}>
-                opis
+                placeholder
             </div>
         </div>
     );
