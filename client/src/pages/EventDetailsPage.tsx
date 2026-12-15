@@ -11,6 +11,7 @@ import {EventDescriptionSection} from "../components/events/details/description/
 import {EventArtistsSection} from "../components/events/details/artist/EventArtistSection.tsx";
 import {EventVenueCard} from "../components/events/details/EventVenueCard.tsx";
 import {EventTicketPoolsSection} from "../components/events/details/ticket/EventTicketPoolsSection.tsx";
+import {EventDetailsTitle} from "../components/events/details/EventDetailsTitle.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -48,7 +49,6 @@ export default function EventDetailsPage() {
     const event = fetchState.loadedForId === eventId ? fetchState.data : null;
 
     const infoClass = "text-sm text-[#555]";
-    const titleClass = "text-2xl sm:text-3xl font-bold text-[#222] text-center mb-6";
     const topSectionClass = "grid grid-cols-1 md:grid-cols-2 gap-6 mb-6";
     const bottomSectionClass = "space-y-6";
     const bottomGridClass = "grid grid-cols-1 md:grid-cols-3 gap-6";
@@ -61,7 +61,7 @@ export default function EventDetailsPage() {
         <div>
             <EventBackButton />
 
-            <h1 className={titleClass}>{event.title}</h1>
+            <EventDetailsTitle title={event.title} />
 
             <div className={topSectionClass}>
                 <EventThumbnail imageUrl={event.imageUrl} alt={event.title} />
