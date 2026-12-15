@@ -1,4 +1,5 @@
 using Application.Interfaces;
+using Domain.Enums;
 using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,7 +40,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             user.Property(u => u.Email).HasColumnName("email_address").HasMaxLength(255).IsRequired();
             user.Property(u => u.PhoneNumber).HasColumnName("phone_number");
             user.Property(u => u.PasswordHash).HasColumnName("password_hash").IsRequired();
-            user.Property(u => u.Role).HasColumnName("role").HasDefaultValue("USER");
+            user.Property(u => u.Role).HasColumnName("role").HasConversion<string>().HasDefaultValue(UserRole.Client);
             user.Property(u => u.IsBlocked).HasColumnName("is_blocked").HasDefaultValue(false);
             user.Property(u => u.CreatedAt).HasColumnName("joined_at");
 

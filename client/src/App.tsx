@@ -5,6 +5,7 @@ import LoginPage from "./pages/LoginPage.tsx";
 import RegisterPage from "./pages/RegisterPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthLayout from "./components/auth/AuthLayout.tsx";
+import PendingCoordinatorsPage from "./pages/PendingCoordinatorsPage.tsx";
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
           <Routes>
               <Route path="/" element={<Layout />}>
                   <Route index element={<HomePage />} />
+                  <Route path="/admin/coordinators" element={<PendingCoordinatorsPage />} />
               </Route>
 
               <Route element={<AuthLayout />}>
