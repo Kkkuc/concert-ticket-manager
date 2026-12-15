@@ -22,11 +22,16 @@ public static class EventMappings
                 .Select(ea => ea.Artist.Name)
                 .ToList(),
             MinPrice = e.TicketPools.Min(p => (decimal?)p.Price),
+            Currency = e.TicketPools
+                .OrderBy(p => p.Price)
+                .Select(p => p.Currency)
+                .FirstOrDefault(),
             HasAvailableTickets = e.TicketPools.Any(p =>
                 p.MaxTicketsNumber > p.OrderItems
                     .Where(i => i.Order.Status == OrderStatus.Paid
                         || (i.Order.Status == OrderStatus.PendingPayment && i.Order.ExpiresAt > now))
-                    .Sum(i => i.Quantity))
+                    .Sum(i => i.Quantity)),
+            ImageUrl = e.ImageUrl
         });
     }
 
@@ -47,7 +52,8 @@ public static class EventMappings
                 City = e.EventVenue.City,
                 Address = e.EventVenue.Address,
                 Capacity = e.EventVenue.Capacity,
-                Description = e.EventVenue.Description
+                Description = e.EventVenue.Description,
+                ImageUrl = e.EventVenue.ImageUrl
             },
             Artists = e.EventArtists
                 .OrderBy(ea => ea.PerformanceOrder)
@@ -57,7 +63,8 @@ public static class EventMappings
                     Name = ea.Artist.Name,
                     Genre = ea.Artist.Genre,
                     PerformanceOrder = ea.PerformanceOrder,
-                    IsHeadliner = ea.IsHeadliner
+                    IsHeadliner = ea.IsHeadliner,
+                    ImageUrl = ea.Artist.ImageUrl
                 })
                 .ToList(),
             TicketPools = e.TicketPools
@@ -75,13 +82,15 @@ public static class EventMappings
                     TicketPoolId = x.Pool.TicketPoolId,
                     PoolName = x.Pool.PoolName,
                     Price = x.Pool.Price,
+                    Currency = x.Pool.Currency,
                     MaxTicketsNumber = x.Pool.MaxTicketsNumber,
                     AvailableTickets = x.Available,
                     SalesStartAt = x.Pool.SalesStartAt,
                     SalesEndAt = x.Pool.SalesEndAt,
                     IsOnSale = x.Pool.SalesStartAt <= now && x.Pool.SalesEndAt > now && x.Available > 0
                 })
-                .ToList()
+                .ToList(),
+            ImageUrl = e.ImageUrl
         });
     }
 }

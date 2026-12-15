@@ -11,4 +11,5 @@ public class EventDetailsDto
     public EventVenueDto Venue { get; init; } = null!;
     public IReadOnlyList<EventArtistDto> Artists { get; init; } = [];
     public IReadOnlyList<TicketPoolDto> TicketPools { get; init; } = [];
+    public string? ImageUrl { get; init; }
 }

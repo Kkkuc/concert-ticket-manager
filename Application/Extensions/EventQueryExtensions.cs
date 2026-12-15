@@ -35,8 +35,8 @@ public static class EventQueryExtensions
 
             var value = search.Trim().ToLowerInvariant();
             return events.Where(e =>
-                e.Title.Contains(value, StringComparison.CurrentCultureIgnoreCase)
-                || e.EventArtists.Any(ea => ea.Artist.Name.Contains(value, StringComparison.CurrentCultureIgnoreCase)));
+                e.Title.ToLower().Contains(value)
+                || e.EventArtists.Any(ea => ea.Artist.Name.ToLower().Contains(value)));
         }
 
         public IQueryable<Event> SortByDate(string? sort)
