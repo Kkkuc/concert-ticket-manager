@@ -23,4 +23,14 @@ public class AdminVenuesController(IEventVenueService service) : ControllerBase
         var venue = await service.CreateAsync(request);
         return StatusCode(StatusCodes.Status201Created, venue);
     }
+
+    [HttpPut("{venueId:guid}")]
+    public async Task<IActionResult> UpdateAsync(Guid venueId, VenueRequestDto request)
+    {
+        var venue = await service.EditAsync(venueId, request);
+        if (venue is null)
+            return NotFound();
+        
+        return Ok(venue);
+    }
 }

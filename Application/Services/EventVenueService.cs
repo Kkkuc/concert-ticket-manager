@@ -70,4 +70,46 @@ public class EventVenueService(IApplicationDbContext context) : IEventVenueServi
             }).ToList()
         };
     }
+
+    public async Task<VenueDto?> EditAsync(Guid venueId, VenueRequestDto request)
+    {
+        var venue = await context.Venues
+            .Include(v => v.VenueZones)
+            .FirstOrDefaultAsync(v => v.EventVenueId == venueId);
+        if (venue is null)
+            return null;
+        venue.Name = request.Name;
+        venue.City = request.City;
+        venue.Address = request.Address;
+        venue.Capacity = request.Capacity;
+        venue.Description = request.Description;
+
+        context.VenueZones.RemoveRange(venue.VenueZones);
+        venue.VenueZones = request.Zones.Select(z => new VenueZone
+        {
+            ZoneId = Guid.NewGuid(),
+            EventVenueId = venue.EventVenueId,
+            ZoneName = z.ZoneName,
+            Capacity = z.Capacity
+        }).ToList();
+
+        await context.SaveChangesAsync();
+
+        return new VenueDto
+        {
+            EventVenueId = venue.EventVenueId,
+            Name = venue.Name,
+            City = venue.City,
+            Address = venue.Address,
+            Capacity = venue.Capacity,
+            IsActive = venue.IsActive,
+            Description = venue.Description,
+            Zones = venue.VenueZones.Select(vz => new VenueZoneDto
+            {
+                ZoneId = vz.ZoneId,
+                ZoneName = vz.ZoneName,
+                Capacity = vz.Capacity
+            }).ToList()
+        };
+    }
 }
