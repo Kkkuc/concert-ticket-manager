@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import type { EventArtist } from "../../../types/event-details.types.ts";
+import type { EventArtist } from "../../../../types/event-details.types.ts";
 import { EventArtistAvatar } from "./EventArtistAvatar.tsx";
 
 export interface EventArtistCardProps {

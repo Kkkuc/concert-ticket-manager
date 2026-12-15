@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import type { EventDetails } from "../../../types/event-details.types.ts";
-import { EventDate } from "../main-page/EventDate.tsx";
+import type { EventDetails } from "../../../../../types/event-details.types.ts";
+import { EventDate } from "../../../main-page/EventDate.tsx";
 import { EventCategoryBadge } from "./EventCategoryBadge.tsx";
 import { EventDetailRow } from "./EventDetailRow.tsx";
 

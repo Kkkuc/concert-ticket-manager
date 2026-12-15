@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { EventArtist } from "../../../types/event-details.types.ts";
+import type { EventArtist } from "../../../../types/event-details.types.ts";
 import { EventArtistCard } from "./EventArtistCard.tsx";
 
 export interface EventArtistsSectionProps {
