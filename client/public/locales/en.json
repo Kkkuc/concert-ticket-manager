@@ -74,16 +74,10 @@
       "backToList": "Back to events",
       "notFound": "Event not found.",
       "description": "Event description",
-      "artists": "Artists",
-      "headliner": "Headliner",
-      "venue": "Venue",
-      "capacity": "Capacity: {{count}}",
-      "tickets": "Tickets",
-      "availableCount": "Available: {{available}} / {{max}}",
-      "soldOut": "Sold out",
-      "salesClosed": "Sales unavailable",
-      "total": "Total",
-      "buyTickets": "Buy tickets"
+      "categoryLabel": "Category",
+      "dateLabel": "Date & time",
+      "venueLabel": "Venue & address",
+      "noDescription": "No event description provided."
     }
   }
 }

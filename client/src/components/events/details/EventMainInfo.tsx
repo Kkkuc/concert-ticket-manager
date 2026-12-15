@@ -1,32 +1,37 @@
+import { useTranslation } from "react-i18next";
 import type { EventDetails } from "../../../types/event-details.types.ts";
 import { EventDate } from "../main-page/EventDate.tsx";
 import { EventCategoryBadge } from "./EventCategoryBadge.tsx";
-import { EventMainDescription } from "./EventMainDescription.tsx";
+import { EventDetailRow } from "./EventDetailRow.tsx";
 
 export interface EventMainInfoProps {
     event: EventDetails;
 }
 
 export function EventMainInfo({ event }: EventMainInfoProps) {
-    const containerClass = "bg-white border border-[#ddd] rounded-[3px] p-5";
-    const titleClass = "text-2xl font-bold text-[#222]";
-    const metaClass = "text-sm text-[#555] mt-2";
-    const venueClass = "text-xs text-[#666] mt-1";
+    const { t } = useTranslation();
+
+    const containerClass = "bg-white border border-[#ddd] rounded-[3px] p-5 divide-y divide-[#eee]";
+    const subTextClass = "text-xs text-[#666] mt-0.5";
 
     return (
         <div className={containerClass}>
-            <EventCategoryBadge category={event.category} />
-            <h1 className={titleClass}>{event.title}</h1>
+            <EventDetailRow label={t("events.details.categoryLabel")}>
+                <EventCategoryBadge category={event.category} />
+            </EventDetailRow>
 
-            <p className={metaClass}>
-                <EventDate date={event.startAt} /> – <EventDate date={event.endAt} />
-            </p>
+            <EventDetailRow label={t("events.details.dateLabel")}>
+                <span>
+                    <EventDate date={event.startAt} /> – <EventDate date={event.endAt} />
+                </span>
+            </EventDetailRow>
 
-            <p className={venueClass}>
-                {event.venue.city} • {event.venue.name} ({event.venue.address})
-            </p>
-
-            <EventMainDescription description={event.description} />
+            <EventDetailRow label={t("events.details.venueLabel")}>
+                <span>
+                    {event.venue.name} ({event.venue.city})
+                </span>
+                <p className={subTextClass}>{event.venue.address}</p>
+            </EventDetailRow>
         </div>
     );
 }
