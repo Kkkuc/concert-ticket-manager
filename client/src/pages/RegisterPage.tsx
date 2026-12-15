@@ -53,9 +53,14 @@ export default function RegisterPage() {
         }
     }
 
+    const headingClass = "mt-0 mb-3 text-xl font-bold";
+    const errorClass = "text-red-600 text-xs mt-3";
+    const submitButtonClass =
+        "w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222] disabled:opacity-50";
+
     return (
         <>
-            <h2 className="mt-0 mb-3 text-xl font-bold">
+            <h2 className={headingClass}>
                 {t("auth.registerTitle")}
             </h2>
 
@@ -72,7 +77,7 @@ export default function RegisterPage() {
                 ))}
 
                 {generalError && (
-                    <p className="text-red-600 text-xs mt-3">
+                    <p className={errorClass}>
                         {t(generalError.key, generalError.params ?? {})}
                     </p>
                 )}
@@ -80,7 +85,7 @@ export default function RegisterPage() {
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full mt-4.5 p-2.5 border-0 bg-[#333] text-white cursor-pointer hover:bg-[#222] disabled:opacity-50"
+                    className={submitButtonClass}
                 >
                     {isSubmitting
                         ? t("auth.submittingRegister")
