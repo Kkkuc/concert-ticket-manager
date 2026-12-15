@@ -4,14 +4,12 @@ import {useTranslation} from "react-i18next";
 import axios from "axios";
 import {getEventDetails} from "../services/eventService.ts";
 import type {EventDetails} from "../types/event-details.types.ts";
-import {EventThumbnail} from "../components/events/main-page/EventThumbnail.tsx";
 import {EventBackButton} from "../components/events/details/EventBackButton.tsx";
-import {EventMainInfo} from "../components/events/details/description/first-section/EventMainInfo.tsx";
 import {EventDescriptionSection} from "../components/events/details/description/second-section/EventDescriptionSection.tsx";
-import {EventArtistsSection} from "../components/events/details/artist/EventArtistSection.tsx";
-import {EventVenueCard} from "../components/events/details/venue/EventVenueCard.tsx";
 import {EventTicketPoolsSection} from "../components/events/details/ticket/EventTicketPoolsSection.tsx";
 import {EventDetailsTitle} from "../components/events/details/EventDetailsTitle.tsx";
+import {EventHeroSection} from "../components/events/details/EventHeroSection.tsx";
+import {EventParticipantsSection} from "../components/events/details/EventParticipantsSection.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -49,10 +47,7 @@ export default function EventDetailsPage() {
     const event = fetchState.loadedForId === eventId ? fetchState.data : null;
 
     const infoClass = "text-sm text-[#555]";
-    const topSectionClass = "grid grid-cols-1 md:grid-cols-2 gap-6 mb-6";
-    const bottomSectionClass = "space-y-6";
-    const bottomGridClass = "grid grid-cols-1 md:grid-cols-3 gap-6";
-    const artistsColClass = "md:col-span-2 h-full";
+    const sectionsClass = "space-y-6";
 
     if (isLoading) return <p className={infoClass}>{t("events.list.loading")}</p>;
     if (!event) return <p className={infoClass}>{t("events.details.notFound")}</p>;
@@ -60,24 +55,14 @@ export default function EventDetailsPage() {
     return (
         <div>
             <EventBackButton />
-
             <EventDetailsTitle title={event.title} />
 
-            <div className={topSectionClass}>
-                <EventThumbnail imageUrl={event.imageUrl} alt={event.title} />
-                <EventMainInfo event={event} />
-            </div>
+            <EventHeroSection event={event} />
 
-            <div className={bottomSectionClass}>
+            <div className={sectionsClass}>
                 <EventDescriptionSection description={event.description} />
                 <EventTicketPoolsSection pools={event.ticketPools} />
-
-                <div className={bottomGridClass}>
-                    <div className={artistsColClass}>
-                        <EventArtistsSection artists={event.artists} />
-                    </div>
-                    <EventVenueCard venue={event.venue} />
-                </div>
+                <EventParticipantsSection artists={event.artists} venue={event.venue} />
             </div>
         </div>
     );
