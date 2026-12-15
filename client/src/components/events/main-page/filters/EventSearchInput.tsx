@@ -6,7 +6,7 @@ export interface EventSearchInputProps {
 }
 
 const inputClass =
-    "box-border w-full lg:col-span-2 p-2.5 bg-white border border-[#aaa] rounded-[3px] text-sm text-[#222] focus:border-[#333] focus:outline-none";
+    "box-border w-full p-2.5 bg-white border border-[#aaa] rounded-[3px] text-sm text-[#222] focus:border-[#333] focus:outline-none";
 
 export function EventSearchInput({ value, onChange }: EventSearchInputProps) {
     const { t } = useTranslation();
