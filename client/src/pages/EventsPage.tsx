@@ -19,6 +19,7 @@ export default function EventsPage() {
     const [filters, setFilters] = useState<EventFilters>({ cities: [], categories: [] });
 
     const [search, setSearch] = useState("");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
     const [city, setCity] = useState("");
     const [category, setCategory] = useState("");
     const [sort, setSort] = useState<"asc" | "desc">("asc");
@@ -31,10 +32,19 @@ export default function EventsPage() {
     }, []);
 
     useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search);
+            setPage(1);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [search]);
+
+    useEffect(() => {
         const controller = new AbortController();
 
         getEvents(
-            { search, city, category, sort, page, pageSize: PAGE_SIZE },
+            { search: debouncedSearch, city, category, sort, page, pageSize: PAGE_SIZE },
             controller.signal
         )
             .then(setPagedEvents)
@@ -43,12 +53,7 @@ export default function EventsPage() {
             });
 
         return () => controller.abort();
-    }, [search, city, category, sort, page]);
-
-    const handleSearchChange = (value: string) => {
-        setSearch(value);
-        setPage(1);
-    };
+    }, [debouncedSearch, city, category, sort, page]);
 
     const handleCityChange = (value: string) => {
         setCity(value);
@@ -72,6 +77,7 @@ export default function EventsPage() {
 
     const resetFilters = () => {
         setSearch("");
+        setDebouncedSearch("");
         setCity("");
         setCategory("");
         setSort("asc");
@@ -86,7 +92,7 @@ export default function EventsPage() {
                 city={city}
                 category={category}
                 sort={sort}
-                onSearchChange={handleSearchChange}
+                onSearchChange={setSearch}
                 onCityChange={handleCityChange}
                 onCategoryChange={handleCategoryChange}
                 onSortChange={handleSortChange}
