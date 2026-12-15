@@ -39,8 +39,10 @@ export function NavbarAuthSection() {
         }
     }
 
+    const navClass = "flex items-center gap-2";
+
     return (
-        <nav className="flex items-center gap-2">
+        <nav className={navClass}>
             {isLoggedIn ? (
                 <UserMenu onLogout={handleLogout} />
             ) : (
