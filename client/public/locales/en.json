@@ -49,5 +49,12 @@
     "title": "Page Not Found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to home page"
+  },
+  "events": {
+    "title": "Events",
+    "loading": "Loading events...",
+    "emptyState": "No incoming events.",
+    "priceFrom": "from {{price}}",
+    "noPools": "No pools"
   }
 }

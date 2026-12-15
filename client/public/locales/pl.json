@@ -49,5 +49,12 @@
     "title": "Nie znaleziono strony",
     "description": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
     "backHome": "Wróć na stronę główną"
+  },
+  "events": {
+    "title": "Wydarzenia",
+    "loading": "Ładowanie wydarzeń...",
+    "emptyState": "Brak nadchodzących wydarzeń.",
+    "priceFrom": "od {{price}}",
+    "noPools": "Brak biletów"
   }
 }
