@@ -11,6 +11,7 @@ public class CoordinatorVerificationService(IApplicationDbContext context) : ICo
     {
         var pending = await context.Coordinators
             .Where(c => c.IsVerified == false)
+            .Where(c => c.IsVerified == false && c.RejectedAt == null)
             .Select(c => new PendingCoordinatorDto
             {
                 UserId = c.UserId,

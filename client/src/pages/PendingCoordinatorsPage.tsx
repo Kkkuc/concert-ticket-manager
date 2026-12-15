@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import { getPendingCoordinators, type PendingCoordinator } from "../services/coordinatorService";
+import { getPendingCoordinators, approveCoordinator, rejectCoordinator, type PendingCoordinator } from "../services/coordinatorService";
 
 
 export default function PendingCoordinatorsPage() {
@@ -8,6 +8,20 @@ export default function PendingCoordinatorsPage() {
     async function loadCoordiantors() {
         const data = await  getPendingCoordinators();
         setCoordiantors(data);
+    }
+    
+    async function handleApprove(userId: string) {
+        await approveCoordinator(userId);
+        loadCoordiantors();
+    }
+    
+    async function handleReject(userId: string) {
+        const reason = prompt("REJECT REASON:");
+        if(!reason) {
+            return;
+        }
+        await rejectCoordinator(userId, reason);
+        loadCoordiantors();
     }
     
     useEffect(() => {
@@ -34,11 +48,15 @@ export default function PendingCoordinatorsPage() {
                         <p>{coordinator.bankAccountNumber}</p>
 
                         <div className="mt-3 flex gap-2">
-                            <button className="bg-green-600 text-white px-4 py-2 rounded">
+                            <button 
+                                onClick={() => handleApprove(coordinator.userId)}
+                                className="bg-green-600 text-white px-4 py-2 rounded">
                                 Approve
                             </button>
 
-                            <button className="bg-red-600 text-white px-4 py-2 rounded">
+                            <button 
+                                onClick={() => handleReject(coordinator.userId)}
+                                className="bg-red-600 text-white px-4 py-2 rounded">
                                 Reject
                             </button>
                         </div>

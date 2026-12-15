@@ -16,3 +16,10 @@ export async function getPendingCoordinators(): Promise<PendingCoordinator[]> {
     return data;
 }
 
+export async function approveCoordinator(userId: string): Promise<void> {
+    await apiClient.post(`/admin/coordinators/${userId}/approve`);
+}
+
+export async function rejectCoordinator(userId: string, reason: string): Promise<void> {
+    await apiClient.post(`/admin/coordinators/${userId}/reject`, { reason });
+}
