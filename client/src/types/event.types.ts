@@ -7,6 +7,7 @@ export interface EventListItem {
     city: string;
     artists: string[];
     minPrice: number | null;
+    currency: string;
     hasAvailableTickets: boolean;
     imageUrl?: string | null;
 }

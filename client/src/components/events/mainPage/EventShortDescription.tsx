@@ -1,13 +1,12 @@
-import { useTranslation } from "react-i18next";
 import type { EventListItem } from "../../../types/event.types.ts";
 import { EventDate } from "./EventDate.tsx";
+import {EventPrice} from "./EventPrice.tsx";
 
 export interface EventDescriptionProps {
     event: EventListItem;
 }
 
 export function EventShortDescription({ event }: EventDescriptionProps) {
-    const { t } = useTranslation();
 
     const bodyClass = "pt-2.5";
     const titleClass = "text-base font-bold text-[#222] group-hover:underline";
@@ -28,9 +27,11 @@ export function EventShortDescription({ event }: EventDescriptionProps) {
                     <EventDate date={event.startAt} /> • {event.city} ({event.venueName})
                 </span>
                 <span className={priceClass}>
-                    {event.minPrice !== null
-                        ? t("events.priceFrom", { price: event.minPrice.toFixed(2) })
-                        : t("events.noPools")}
+                  <EventPrice
+                      amount={event.minPrice}
+                      currency={event.currency}
+                      prefix
+                  />
                 </span>
             </div>
         </div>
