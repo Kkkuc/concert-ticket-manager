@@ -11,4 +11,5 @@ public class EventListItemDto
     public IReadOnlyList<string> Artists { get; init; } = [];
     public decimal? MinPrice { get; init; }
     public bool HasAvailableTickets { get; init; }
+    public string? ImageUrl { get; init; }
 }

@@ -47,7 +47,8 @@ public static class DevelopmentDataSeeder
 
         context.Events.AddRange(
             CreateEvent("Rockowa Noc", "Rock", EventStatus.Published, 30, coordinator, hall,
-                [rockBand, popSinger], [standing, seats]),
+                [rockBand, popSinger], [standing, seats],
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3LRra4R_uQCkCHP5ASpARS9htXTJvmv9xbHcUjU9v_I9TkC-tvkxM8GVt&s=10"),
             CreateEvent("Jazz nad Wisłą", "Jazz", EventStatus.Published, 14, coordinator, club,
                 [jazzBand], [CreatePool("Bilet standardowy", 80, 300)]),
             CreateEvent("Wieczór autystyczny", "Pop", EventStatus.Published, 7, coordinator, hall,
@@ -102,7 +103,8 @@ public static class DevelopmentDataSeeder
         Coordinator coordinator,
         EventVenue venue,
         Artist[] artists,
-        TicketPool[] pools)
+        TicketPool[] pools,
+        string? imageUrl = null)
     {
         var startAt = DateTime.UtcNow.AddDays(startInDays);
 
@@ -119,6 +121,7 @@ public static class DevelopmentDataSeeder
             Status = status,
             StartAt = startAt,
             EndAt = startAt.AddHours(3),
+            ImageUrl = imageUrl,
             Coordinator = coordinator,
             EventVenue = venue,
             TicketPools = pools,

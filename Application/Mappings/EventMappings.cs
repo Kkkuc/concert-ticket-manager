@@ -26,7 +26,8 @@ public static class EventMappings
                 p.MaxTicketsNumber > p.OrderItems
                     .Where(i => i.Order.Status == OrderStatus.Paid
                         || (i.Order.Status == OrderStatus.PendingPayment && i.Order.ExpiresAt > now))
-                    .Sum(i => i.Quantity))
+                    .Sum(i => i.Quantity)),
+            ImageUrl = e.ImageUrl
         });
     }
 

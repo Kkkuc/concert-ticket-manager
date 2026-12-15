@@ -14,6 +14,7 @@ public class Event
     public DateTime EndAt { get; set; }
     public EventStatus Status { get; set; } = EventStatus.Draft;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public string? ImageUrl { get; set; }
 
     public EventVenue EventVenue { get; set; } = null!;
     public Coordinator Coordinator { get; set; } = null!;
