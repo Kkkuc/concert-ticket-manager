@@ -82,6 +82,37 @@ public static class DevelopmentDataSeeder
             CreateOrder(client, standing, 5, OrderStatus.PendingPayment, expiresInDays: 365),
             CreateOrder(client, standing, 20, OrderStatus.Expired),
             CreateOrder(client, soldOut, 20, OrderStatus.Paid));
+        
+        var arena = CreateVenue("Tauron Arena", "Kraków", "ul. Lema 7", 15000);
+        var electronicArtist = new Artist
+        {
+            Name = "Basshunter PL",
+            Genre = "Electronic"
+        };
+
+        var generatedEvents = Enumerable.Range(1, 70)
+            .Select(i =>
+            {
+                var venues = new[] { hall, club, stage, arena };
+                var categories = new[] { "Rock", "Jazz", "Pop", "Electronic" };
+                var artistsPool = new[] { rockBand, jazzBand, popSinger, electronicArtist };
+
+                var venue = venues[i % venues.Length];
+                var category = categories[i % categories.Length];
+                var artist = artistsPool[i % artistsPool.Length];
+                var price = 50 + (i % 10) * 15;
+
+                return CreateEvent(
+                    title: $"{category} Festival #{i:D2}",
+                    category: category,
+                    status: EventStatus.Published,
+                    startInDays: 5 + i * 2,
+                    coordinator: coordinator,
+                    venue: venue,
+                    artists: [artist],
+                    pools: [CreatePool("Bilet standardowy", price, 200)]);
+            }).ToArray();
+        context.Events.AddRange(generatedEvents);
     }
 
     private static User CreateUser(string firstName, string lastName, string email, string role) => new()
