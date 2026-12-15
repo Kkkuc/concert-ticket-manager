@@ -24,14 +24,14 @@ public static class DevelopmentDataSeeder
     {
         var coordinator = new Coordinator
         {
-            User = CreateUser("David", "Organizator", CoordinatorEmail, "COORDINATOR"),
+            User = CreateUser("David", "Organizator", CoordinatorEmail, UserRole.Coordinator),
             OrganizationName = "Turniej na 1000 osób",
             Nip = "0000000000",
             BankAccountNumber = "00000000000670000000000000",
             IsVerified = true,
             VerifiedAt = DateTime.UtcNow
         };
-        var client = CreateUser("Kacper", "Klient", ClientEmail, "USER");
+        var client = CreateUser("Kacper", "Klient", ClientEmail, UserRole.Client);
 
         var hall = CreateVenue("Hala Sportowa", "Lublin", "ul. Cebulna 1", 5000);
         var club = CreateVenue("Klub cebuliarz", "Warszawa", "ul. El primo 67", 400);
@@ -115,7 +115,7 @@ public static class DevelopmentDataSeeder
         context.Events.AddRange(generatedEvents);
     }
 
-    private static User CreateUser(string firstName, string lastName, string email, string role) => new()
+    private static User CreateUser(string firstName, string lastName, string email, UserRole role) => new()
     {
         FirstName = firstName,
         LastName = lastName,
