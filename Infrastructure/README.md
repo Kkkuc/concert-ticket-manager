@@ -2,12 +2,14 @@
 
 To create new migration:
 ```bash
-dotnet ef migrations add <migration-name> --project Infrastructure --startup-project Api
+cd API
+dotnet ef migrations add <migration-name> -p ../Infrastructure
 ```
 
 To update database
 ```bash
-dotnet ef database update --project Infrastructure --startup-project API
+cd API
+dotnet ef database update -p ../Infrastructure
 ```
 
 # development seed data
@@ -18,7 +20,8 @@ and there are no events in the database.
 First run (empty database), from the repository root:
 ```bash
 docker compose up -d --build
-dotnet ef database update --project Infrastructure --startup-project API
+cd API
+dotnet ef database update --project ../Infrastructure
 docker compose restart backend
 ```
 
