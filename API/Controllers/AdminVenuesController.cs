@@ -1,4 +1,5 @@
-﻿using Application.Interfaces;
+﻿using Application.DTOs;
+using Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,5 +15,12 @@ public class AdminVenuesController(IEventVenueService service) : ControllerBase
     {
         var venues = await service.GetAllAsync();
         return Ok(venues);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateAsync(VenueRequestDto request)
+    {
+        var venue = await service.CreateAsync(request);
+        return StatusCode(StatusCodes.Status201Created, venue);
     }
 }
