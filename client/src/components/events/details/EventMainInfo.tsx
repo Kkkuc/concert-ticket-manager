@@ -11,7 +11,8 @@ export interface EventMainInfoProps {
 export function EventMainInfo({ event }: EventMainInfoProps) {
     const { t } = useTranslation();
 
-    const containerClass = "bg-white border border-[#ddd] rounded-[3px] p-5 divide-y divide-[#eee]";
+    const containerClass =
+        "h-full flex flex-col justify-between bg-white border border-[#ddd] rounded-[3px] p-5 divide-y divide-[#eee]";
     const subTextClass = "text-xs text-[#666] mt-0.5";
 
     return (

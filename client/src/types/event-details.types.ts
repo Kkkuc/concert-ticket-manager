@@ -18,6 +18,7 @@ export interface EventVenue {
     address: string;
     capacity: number;
     description?: string | null;
+    imageUrl?: string | null;
 }
 
 export interface EventArtist {
@@ -26,6 +27,7 @@ export interface EventArtist {
     genre: string;
     performanceOrder: number;
     isHeadliner: boolean;
+    imageUrl?: string | null;
 }
 
 export interface TicketPool {

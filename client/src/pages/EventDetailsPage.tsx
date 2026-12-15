@@ -8,6 +8,8 @@ import {EventThumbnail} from "../components/events/main-page/EventThumbnail.tsx"
 import {EventBackButton} from "../components/events/details/EventBackButton.tsx";
 import {EventMainInfo} from "../components/events/details/EventMainInfo.tsx";
 import {EventDescriptionSection} from "../components/events/details/EventDescriptionSection.tsx";
+import {EventArtistsSection} from "../components/events/details/EventArtistSection.tsx";
+import {EventVenueCard} from "../components/events/details/EventVenueCard.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -46,8 +48,10 @@ export default function EventDetailsPage() {
 
     const infoClass = "text-sm text-[#555]";
     const titleClass = "text-2xl sm:text-3xl font-bold text-[#222] text-center mb-6";
-    const topSectionClass = "grid grid-cols-1 md:grid-cols-2 gap-6 items-start mb-6";
+    const topSectionClass = "grid grid-cols-1 md:grid-cols-2 gap-6 mb-6";
     const bottomSectionClass = "space-y-6";
+    const bottomGridClass = "grid grid-cols-1 md:grid-cols-3 gap-6";
+    const artistsColClass = "md:col-span-2 h-full";
 
     if (isLoading) return <p className={infoClass}>{t("events.list.loading")}</p>;
     if (!event) return <p className={infoClass}>{t("events.details.notFound")}</p>;
@@ -66,6 +70,13 @@ export default function EventDetailsPage() {
             <div className={bottomSectionClass}>
                 <EventDescriptionSection description={event.description} />
                 placeholder
+
+                <div className={bottomGridClass}>
+                    <div className={artistsColClass}>
+                        <EventArtistsSection artists={event.artists} />
+                    </div>
+                    <EventVenueCard venue={event.venue} />
+                </div>
             </div>
         </div>
     );

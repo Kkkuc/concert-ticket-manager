@@ -3,30 +3,33 @@ import { useState } from "react";
 export interface EventThumbnailProps {
     imageUrl?: string | null;
     alt: string;
+    fallbackUrl?: string;
 }
 
-const PLACEHOLDER_IMAGE = "/event-thumbnail-placeholder.jpg";
+const DEFAULT_FALLBACK = "/event-thumbnail-placeholder.jpg";
 
-export function EventThumbnail({ imageUrl, alt }: EventThumbnailProps) {
-    const [imgError, setImgError] = useState(false);
+export function EventThumbnail({
+                                   imageUrl,
+                                   alt,
+                                   fallbackUrl = DEFAULT_FALLBACK,
+                               }: EventThumbnailProps) {
+    const [hasError, setHasError] = useState(false);
 
-    const imageSrc = !imgError && imageUrl
-        ? imageUrl
-        : PLACEHOLDER_IMAGE;
+    const wrapperClass = "w-full aspect-video bg-[#eee] overflow-hidden";
+    const imgClass =
+        "w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105";
 
-    const wrapperClass =
-        "w-full aspect-video bg-[#222] border border-[#ddd] rounded-[3px] overflow-hidden group-hover:border-[#333] transition-colors";
-    const imageClass =
-        "w-full h-full object-cover transition-transform duration-200 group-hover:scale-105";
+    const src = imageUrl && !hasError ? imageUrl : fallbackUrl;
 
     return (
         <div className={wrapperClass}>
             <img
-                src={imageSrc}
+                src={src}
                 alt={alt}
-                loading="lazy"
-                onError={() => setImgError(true)}
-                className={imageClass}
+                onError={() => {
+                    if (!hasError) setHasError(true);
+                }}
+                className={imgClass}
             />
         </div>
     );
