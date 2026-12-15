@@ -5,7 +5,7 @@ export interface EventThumbnailProps {
     alt: string;
 }
 
-const PLACEHOLDER_IMAGE = "/event-thumbmail-placeholder.jpg";
+const PLACEHOLDER_IMAGE = "/event-thumbnail-placeholder.jpg";
 
 export function EventThumbnail({ imageUrl, alt }: EventThumbnailProps) {
     const [imgError, setImgError] = useState(false);
