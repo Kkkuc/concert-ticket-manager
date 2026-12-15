@@ -6,11 +6,11 @@ export interface ActionLinkProps {
 }
 
 export function ActionLink({ to, text }: ActionLinkProps) {
+    const linkClass =
+        "inline-block w-full p-2.5 bg-[#333] text-white text-sm font-medium hover:bg-[#222] transition-colors";
+
     return (
-        <Link
-            to={to}
-            className="inline-block w-full p-2.5 bg-[#333] text-white text-sm font-medium hover:bg-[#222] transition-colors"
-        >
+        <Link to={to} className={linkClass}>
             {text}
         </Link>
     );
