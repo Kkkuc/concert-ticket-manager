@@ -34,6 +34,7 @@ export interface TicketPool {
     ticketPoolId: string;
     poolName: string;
     price: number;
+    currency?: string;
     maxTicketsNumber: number;
     availableTickets: number;
     salesStartAt: string;

@@ -79,7 +79,13 @@
       "venueLabel": "Venue & address",
       "noDescription": "No event description provided.",
       "artists": "Artists",
-      "headliner": "Headliner"
+      "headliner": "Headliner",
+      "tickets": "Bilety",
+      "availableCount": "Dostępne: {{available}} / {{max}}",
+      "soldOut": "Wyprzedane",
+      "salesClosed": "Sprzedaż niedostępna",
+      "total": "Razem",
+      "buyTickets": "Kup bilety"
     }
   }
 }
