@@ -18,6 +18,10 @@ public class AuthService(
         RegisterRequestDto request,
         CancellationToken cancellationToken = default)
     {
+        
+        Console.WriteLine($"IsCoordinator: {request.IsCoordinator}");
+        Console.WriteLine($"BankAccountNumber length: {request.BankAccountNumber?.Length ?? 0}");
+        
         var validationResult = await validator.ValidateAsync(request, cancellationToken);
         if (!validationResult.IsValid)
         {
@@ -85,7 +89,7 @@ public class AuthService(
             PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
                 ? null
                 : request.PhoneNumber.Trim(),
-            Role = "USER",
+            Role = UserRole.Client,
             CreatedAt = DateTime.UtcNow
         };
 

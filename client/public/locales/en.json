@@ -21,6 +21,10 @@
     "submitRegister": "Create account",
     "submittingRegister": "Creating account...",
     "accountCreated": "Account created. You can now log in.",
+    "isCoordinator": "I want to become a coordinator",
+    "organizationName": "Organization name",
+    "nip": "Tax identification number",
+    "bankAccountNumber": "Bank account number",
     "errors": {
       "firstNameRequired": "First name is required.",
       "lastNameRequired": "Last name is required.",

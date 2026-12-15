@@ -13,12 +13,19 @@ const REGISTER_FIELDS = [
     { id: "confirm-password", name: "confirmPassword", type: "password", labelKey: "auth.confirmPassword" },
 ] as const;
 
+const COORDINATOR_FIELDS = [
+    {id: "organization-name", name: "organizationName", type: "text", labelKey: "auth.organizationName" },
+    {id: "nip", name: "nip", type: "text", labelKey: "auth.nip"},
+    { id: "bank-account-number", name: "bankAccountNumber", type: "text", labelKey: "auth.bankAccountNumber" },
+] as const;
+
 export default function RegisterPage() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [generalError, setGeneralError] = useState<GeneralError | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isCoordinator, setIsCoordinator] = useState(false);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -27,6 +34,9 @@ export default function RegisterPage() {
         setIsSubmitting(true);
 
         const formData = new FormData(event.currentTarget);
+        console.log("Bank account length:",
+            String(formData.get("bankAccountNumber") ?? "").length
+        );
 
         const result = await registerUser({
             firstName: String(formData.get("firstName") ?? ""),
@@ -35,6 +45,11 @@ export default function RegisterPage() {
             phoneNumber: String(formData.get("phoneNumber") ?? "") || undefined,
             password: String(formData.get("password") ?? ""),
             confirmPassword: String(formData.get("confirmPassword") ?? ""),
+            
+            isCoordinator,
+            organizationName: isCoordinator ? String(formData.get("organizationName") ?? "") : undefined,
+            nip: isCoordinator ? String(formData.get("nip") ?? "") : undefined,
+            bankAccountNumber:  isCoordinator ? String(formData.get("bankAccountNumber") ?? "") : undefined,
         });
 
         setIsSubmitting(false);
@@ -76,6 +91,25 @@ export default function RegisterPage() {
                     />
                 ))}
 
+                <label>
+                    <input type="checkbox" 
+                           name ="isCoordinator" 
+                           checked={isCoordinator} 
+                           onChange={(e) => setIsCoordinator(e.target.checked)} />
+                    {t("auth.isCoordinator")}
+                </label>
+
+                {isCoordinator && COORDINATOR_FIELDS.map((field) => (
+                    <FormInput
+                        key={field.id}
+                        id={field.id}
+                        name={field.name}
+                        type={field.type}
+                        label={t(field.labelKey)}
+                        error={errors[field.name] ? t(errors[field.name]) : undefined}
+                    />
+                ))}
+                
                 {generalError && (
                     <p className={errorClass}>
                         {t(generalError.key, generalError.params ?? {})}

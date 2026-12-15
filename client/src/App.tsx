@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage.tsx";
 import RegisterPage from "./pages/RegisterPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthLayout from "./components/auth/AuthLayout.tsx";
+import PendingCoordinatorsPage from "./pages/PendingCoordinatorsPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
 import { AdminRoute } from "./components/admin-panel/AdminRoute.tsx";
 
@@ -19,6 +20,7 @@ function App() {
                   <Route index element={<HomePage />} />
                   <Route path="events" element={<EventsPage />} />
                   <Route path="events/:eventId" element={<EventDetailsPage />} />
+                  <Route path="/admin/coordinators" element={<PendingCoordinatorsPage />} />
               </Route>
 
               <Route element={<AuthLayout />}>
