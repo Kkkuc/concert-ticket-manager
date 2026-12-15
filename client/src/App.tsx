@@ -5,6 +5,8 @@ import LoginPage from "./pages/LoginPage.tsx";
 import RegisterPage from "./pages/RegisterPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthLayout from "./components/auth/AuthLayout.tsx";
+import AdminPage from "./pages/AdminPage.tsx";
+import { AdminRoute } from "./components/admin-panel/AdminRoute.tsx";
 
 function App() {
 
@@ -21,6 +23,10 @@ function App() {
               </Route>
 
               <Route path="*" element={<NotFound />} />
+              
+              <Route element={<AdminRoute />}>
+                  <Route path="/admin" element={<AdminPage />} />
+              </Route>
           </Routes>
       </div>
   ) 
