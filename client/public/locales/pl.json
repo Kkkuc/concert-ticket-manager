@@ -72,6 +72,18 @@
     },
     "details": {
       "backToList": "Wróć do listy wydarzeń",
+      "notFound": "Nie znaleziono wydarzenia.",
+      "description": "Opis wydarzenia",
+      "artists": "Artyści",
+      "headliner": "Headliner",
+      "venue": "Miejsce wydarzenia",
+      "capacity": "Pojemność obiektu: {{count}} osób",
+      "tickets": "Bilety",
+      "availableCount": "Dostępne: {{available}} / {{max}}",
+      "soldOut": "Wyprzedane",
+      "salesClosed": "Sprzedaż niedostępna",
+      "total": "Razem",
+      "buyTickets": "Kup bilety"
     }
   }
 }
