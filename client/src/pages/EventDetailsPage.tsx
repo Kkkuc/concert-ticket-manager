@@ -6,10 +6,11 @@ import {getEventDetails} from "../services/eventService.ts";
 import type {EventDetails} from "../types/event-details.types.ts";
 import {EventThumbnail} from "../components/events/main-page/EventThumbnail.tsx";
 import {EventBackButton} from "../components/events/details/EventBackButton.tsx";
-import {EventMainInfo} from "../components/events/details/EventMainInfo.tsx";
-import {EventDescriptionSection} from "../components/events/details/EventDescriptionSection.tsx";
-import {EventArtistsSection} from "../components/events/details/EventArtistSection.tsx";
+import {EventMainInfo} from "../components/events/details/description/first-section/EventMainInfo.tsx";
+import {EventDescriptionSection} from "../components/events/details/description/second-section/EventDescriptionSection.tsx";
+import {EventArtistsSection} from "../components/events/details/artist/EventArtistSection.tsx";
 import {EventVenueCard} from "../components/events/details/EventVenueCard.tsx";
+import {EventTicketPoolsSection} from "../components/events/details/EventTicketPoolsSection.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -69,7 +70,7 @@ export default function EventDetailsPage() {
 
             <div className={bottomSectionClass}>
                 <EventDescriptionSection description={event.description} />
-                placeholder
+                <EventTicketPoolsSection pools={event.ticketPools} />
 
                 <div className={bottomGridClass}>
                     <div className={artistsColClass}>
