@@ -8,6 +8,7 @@ export interface EventDetails {
     venue: EventVenue;
     artists: EventArtist[];
     ticketPools: TicketPool[];
+    imageUrl?: string | null;
 }
 
 export interface EventVenue {
