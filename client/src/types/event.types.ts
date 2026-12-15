@@ -8,6 +8,7 @@ export interface EventListItem {
     artists: string[];
     minPrice: number | null;
     hasAvailableTickets: boolean;
+    imageUrl?: string | null;
 }
 
 export interface EventDetails {
