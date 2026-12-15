@@ -2,47 +2,12 @@ using Application.DTOs;
 using Domain.Enums;
 using Domain.Models;
 
-namespace Application.Services;
+namespace Application.Mappings;
 
-public static class EventQueryExtensions
+public static class EventMappings
 {
-    public static IQueryable<Event> FilterByCity(this IQueryable<Event> events, string? city)
+    public static IQueryable<EventListItemDto> ToListItems(this IQueryable<Event> events, DateTime now)
     {
-        if (string.IsNullOrWhiteSpace(city)) return events;
-
-        var value = city.Trim().ToLowerInvariant();
-        return events.Where(e => e.EventVenue.City.ToLower() == value);
-    }
-
-    public static IQueryable<Event> FilterByCategory(this IQueryable<Event> events, string? category)
-    {
-        if (string.IsNullOrWhiteSpace(category)) return events;
-
-        var value = category.Trim().ToLowerInvariant();
-        return events.Where(e => e.Category.ToLower() == value);
-    }
-
-    public static IQueryable<Event> Search(this IQueryable<Event> events, string? search)
-    {
-        if (string.IsNullOrWhiteSpace(search)) return events;
-
-        var value = search.Trim().ToLowerInvariant();
-        return events.Where(e =>
-            e.Title.ToLower().Contains(value)
-            || e.EventArtists.Any(ea => ea.Artist.Name.ToLower().Contains(value)));
-    }
-
-    public static IQueryable<Event> SortByDate(this IQueryable<Event> events, string? sort)
-    {
-        return string.Equals(sort, "desc", StringComparison.OrdinalIgnoreCase)
-            ? events.OrderByDescending(e => e.StartAt).ThenBy(e => e.EventId)
-            : events.OrderBy(e => e.StartAt).ThenBy(e => e.EventId);
-    }
-
-    public static IQueryable<EventListItemDto> ToListItems(this IQueryable<Event> events)
-    {
-        var now = DateTime.UtcNow;
-
         return events.Select(e => new EventListItemDto
         {
             EventId = e.EventId,
@@ -65,10 +30,8 @@ public static class EventQueryExtensions
         });
     }
 
-    public static IQueryable<EventDetailsDto> ToDetails(this IQueryable<Event> events)
+    public static IQueryable<EventDetailsDto> ToDetails(this IQueryable<Event> events, DateTime now)
     {
-        var now = DateTime.UtcNow;
-
         return events.Select(e => new EventDetailsDto
         {
             EventId = e.EventId,
