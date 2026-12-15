@@ -60,9 +60,11 @@
       "searchPlaceholder": "Szukaj wydarzenia, artysty lub miejsca...",
       "allCities": "Wszystkie miasta",
       "allCategories": "Wszystkie kategorie",
-      "sortAsc": "Data: od najbliższych",
-      "sortDesc": "Data: od najdalszych",
-      "clearFilters": "Wyczyść filtry"
+      "sortAsc": "Od najbliższych",
+      "sortDesc": "Od najdalszych",
+      "clearFilters": "Wyczyść filtry",
+      "expand": "Rozwiń filtry",
+      "collapse": "Zwiń filtry"
     },
     "price": {
       "from": "od {{price}}",

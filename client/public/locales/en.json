@@ -60,9 +60,11 @@
       "searchPlaceholder": "Search event, artist or venue...",
       "allCities": "All cities",
       "allCategories": "All categories",
-      "sortAsc": "Date: soonest first",
-      "sortDesc": "Date: latest first",
-      "clearFilters": "Clear filters"
+      "sortAsc": "Soonest first",
+      "sortDesc": "Latest first",
+      "clearFilters": "Clear filters",
+      "expand": "Expand filters",
+      "collapse": "Collapse filters"
     },
     "price": {
       "from": "from {{price}}",
