@@ -22,6 +22,10 @@ public static class EventMappings
                 .Select(ea => ea.Artist.Name)
                 .ToList(),
             MinPrice = e.TicketPools.Min(p => (decimal?)p.Price),
+            Currency = e.TicketPools
+                .OrderBy(p => p.Price)
+                .Select(p => p.Currency)
+                .FirstOrDefault(),
             HasAvailableTickets = e.TicketPools.Any(p =>
                 p.MaxTicketsNumber > p.OrderItems
                     .Where(i => i.Order.Status == OrderStatus.Paid
@@ -76,13 +80,15 @@ public static class EventMappings
                     TicketPoolId = x.Pool.TicketPoolId,
                     PoolName = x.Pool.PoolName,
                     Price = x.Pool.Price,
+                    Currency = x.Pool.Currency,
                     MaxTicketsNumber = x.Pool.MaxTicketsNumber,
                     AvailableTickets = x.Available,
                     SalesStartAt = x.Pool.SalesStartAt,
                     SalesEndAt = x.Pool.SalesEndAt,
                     IsOnSale = x.Pool.SalesStartAt <= now && x.Pool.SalesEndAt > now && x.Available > 0
                 })
-                .ToList()
+                .ToList(),
+            ImageUrl = e.ImageUrl
         });
     }
 }

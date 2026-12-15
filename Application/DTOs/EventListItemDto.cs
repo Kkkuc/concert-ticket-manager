@@ -10,6 +10,7 @@ public class EventListItemDto
     public string City { get; init; } = string.Empty;
     public IReadOnlyList<string> Artists { get; init; } = [];
     public decimal? MinPrice { get; init; }
+    public string? Currency { get; init; } = "PLN";
     public bool HasAvailableTickets { get; init; }
     public string? ImageUrl { get; init; }
 }
