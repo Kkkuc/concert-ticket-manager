@@ -1,5 +1,6 @@
 ﻿using Application.DTOs;
 using Application.Interfaces;
+using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +9,7 @@ namespace API.Controllers;
 [ApiController]
 [Route("api/admin/venues")]
 [Authorize(Roles = "ADMIN")]
-public class AdminVenuesController(IEventVenueService service) : ControllerBase
+public class AdminVenuesController(IEventVenueService service, IValidator<VenueRequestDto> validator) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetAllAsync()
@@ -20,6 +21,10 @@ public class AdminVenuesController(IEventVenueService service) : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CreateAsync(VenueRequestDto request)
     {
+        var validationResult = await validator.ValidateAsync(request);
+        if (!validationResult.IsValid)
+            return BadRequest(validationResult.ToDictionary());
+        
         var venue = await service.CreateAsync(request);
         return StatusCode(StatusCodes.Status201Created, venue);
     }
@@ -27,6 +32,10 @@ public class AdminVenuesController(IEventVenueService service) : ControllerBase
     [HttpPut("{venueId:guid}")]
     public async Task<IActionResult> UpdateAsync(Guid venueId, VenueRequestDto request)
     {
+        var validationResult = await validator.ValidateAsync(request);
+        if (!validationResult.IsValid)
+            return BadRequest(validationResult.ToDictionary());
+        
         var venue = await service.EditAsync(venueId, request);
         if (venue is null)
             return NotFound();

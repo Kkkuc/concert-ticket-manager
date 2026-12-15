@@ -15,6 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IValidator<RegisterRequestDto>, UserValidator>();
+builder.Services.AddScoped<IValidator<VenueRequestDto>, VenueRequestValidator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IHomeService, HomeService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
