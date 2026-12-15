@@ -6,6 +6,7 @@ public class TicketPool
     public Guid EventId { get; set; }
     public string PoolName { get; set; } = string.Empty;
     public decimal Price { get; set; }
+    public string Currency { get; set; } = "PLN";
     public int MaxTicketsNumber { get; set; }
     public DateTime SalesStartAt { get; set; }
     public DateTime SalesEndAt { get; set; }

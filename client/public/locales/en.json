@@ -49,5 +49,43 @@
     "title": "Page Not Found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to home page"
+  },
+  "events": {
+    "title": "Events",
+    "list": {
+      "loading": "Loading events...",
+      "emptyState": "No incoming events."
+    },
+    "filters": {
+      "searchPlaceholder": "Search event, artist or venue...",
+      "allCities": "All cities",
+      "allCategories": "All categories",
+      "sortAsc": "Soonest first",
+      "sortDesc": "Latest first",
+      "clearFilters": "Clear filters",
+      "expand": "Expand filters",
+      "collapse": "Collapse filters"
+    },
+    "price": {
+      "from": "from {{price}}",
+      "noPools": "No pools"
+    },
+    "details": {
+      "backToList": "Back to events",
+      "notFound": "Event not found.",
+      "description": "Event description",
+      "categoryLabel": "Category",
+      "dateLabel": "Date & time",
+      "venueLabel": "Venue & address",
+      "noDescription": "No event description provided.",
+      "artists": "Artists",
+      "headliner": "Headliner",
+      "tickets": "Tickers",
+      "availableCount": "Available: {{available}} / {{max}}",
+      "soldOut": "Sold out",
+      "salesClosed": "Sales closed",
+      "total": "Total",
+      "buyTickets": "Buy tickets"
+    }
   }
 }

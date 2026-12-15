@@ -49,5 +49,43 @@
     "title": "Nie znaleziono strony",
     "description": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
     "backHome": "Wróć na stronę główną"
+  },
+  "events": {
+    "title": "Wydarzenia",
+    "list": {
+      "loading": "Ładowanie wydarzeń...",
+      "emptyState": "Brak nadchodzących wydarzeń."
+    },
+    "filters": {
+      "searchPlaceholder": "Szukaj wydarzenia, artysty lub miejsca...",
+      "allCities": "Wszystkie miasta",
+      "allCategories": "Wszystkie kategorie",
+      "sortAsc": "Od najbliższych",
+      "sortDesc": "Od najdalszych",
+      "clearFilters": "Wyczyść filtry",
+      "expand": "Rozwiń filtry",
+      "collapse": "Zwiń filtry"
+    },
+    "price": {
+      "from": "od {{price}}",
+      "noPools": "Brak biletów"
+    },
+    "details": {
+      "backToList": "Wróć do listy wydarzeń",
+      "notFound": "Nie znaleziono wydarzenia.",
+      "categoryLabel": "Kategoria",
+      "dateLabel": "Termin wydarzenia",
+      "venueLabel": "Miejsce i adres",
+      "description": "Opis wydarzenia",
+      "noDescription": "Brak opisu wydarzenia.",
+      "artists": "Artyści",
+      "headliner": "Headliner",
+      "tickets": "Bilety",
+      "availableCount": "Dostępne: {{available}} / {{max}}",
+      "soldOut": "Wyprzedane",
+      "salesClosed": "Sprzedaż niedostępna",
+      "total": "Razem",
+      "buyTickets": "Kup bilety"
+    }
   }
 }

@@ -22,6 +22,7 @@ builder.Services.AddScoped<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<ICoordinatorVerificationService, CoordinatorVerificationService>();
 builder.Services.AddScoped<IEventVenueService, EventVenueService>();
+builder.Services.AddScoped<IEventCatalogService, EventCatalogService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
@@ -70,6 +71,13 @@ builder.Services
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await DevelopmentDataSeeder.SeedAsync(context);
+}
 
 app.UseHttpsRedirection();
 
