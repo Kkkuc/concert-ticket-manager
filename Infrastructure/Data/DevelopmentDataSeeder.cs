@@ -48,7 +48,7 @@ public static class DevelopmentDataSeeder
         context.Events.AddRange(
             CreateEvent("Rockowa Noc", "Rock", EventStatus.Published, 30, coordinator, hall,
                 [rockBand, popSinger], [standing, seats],
-                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3LRra4R_uQCkCHP5ASpARS9htXTJvmv9xbHcUjU9v_I9TkC-tvkxM8GVt&s=10"),
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN6dRHl0gKBOeFtzQXnTOD-SzCBZ10DrjyGPlNZjbO72wgv_Ybmd3S9OA&s=10"),
             CreateEvent("Jazz nad Wisłą", "Jazz", EventStatus.Published, 14, coordinator, club,
                 [jazzBand], [CreatePool("Bilet standardowy", 80, 300)]),
             CreateEvent("Wieczór autystyczny", "Pop", EventStatus.Published, 7, coordinator, hall,
