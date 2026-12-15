@@ -8,8 +8,8 @@ import {EventBackButton} from "../components/events/details/EventBackButton.tsx"
 import {EventDescriptionSection} from "../components/events/details/description/second-section/EventDescriptionSection.tsx";
 import {EventTicketPoolsSection} from "../components/events/details/ticket/EventTicketPoolsSection.tsx";
 import {EventDetailsTitle} from "../components/events/details/EventDetailsTitle.tsx";
-import {EventHeroSection} from "../components/events/details/EventHeroSection.tsx";
-import {EventParticipantsSection} from "../components/events/details/EventParticipantsSection.tsx";
+import {EventMainSection} from "../components/events/details/description/first-section/EventMainSection.tsx";
+import {EventArtistSection} from "../components/events/details/EventArtistSection.tsx";
 
 interface FetchState {
     loadedForId: string | undefined;
@@ -57,12 +57,12 @@ export default function EventDetailsPage() {
             <EventBackButton />
             <EventDetailsTitle title={event.title} />
 
-            <EventHeroSection event={event} />
+            <EventMainSection event={event} />
 
             <div className={sectionsClass}>
                 <EventDescriptionSection description={event.description} />
                 <EventTicketPoolsSection pools={event.ticketPools} />
-                <EventParticipantsSection artists={event.artists} venue={event.venue} />
+                <EventArtistSection artists={event.artists} venue={event.venue} />
             </div>
         </div>
     );

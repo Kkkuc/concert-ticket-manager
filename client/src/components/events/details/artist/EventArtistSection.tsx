@@ -6,7 +6,7 @@ export interface EventArtistsSectionProps {
     artists: EventArtist[];
 }
 
-export function EventArtistsSection({ artists }: EventArtistsSectionProps) {
+export function EventArtistsList({ artists }: EventArtistsSectionProps) {
     const { t } = useTranslation();
 
     if (artists.length === 0) return null;
