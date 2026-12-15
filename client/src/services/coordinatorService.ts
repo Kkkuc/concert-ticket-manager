@@ -11,7 +11,7 @@ export interface PendingCoordinator{
     bankAccountNumber: string;
 }
 
-export aync function getPendingCoordinators(): Promise<PendingCoordinator[]>;{
+export async function getPendingCoordinators(): Promise<PendingCoordinator[]> {
     const { data } = await apiClient.get<PendingCoordinator[]>("/admin/coordinators");
     return data;
 }
