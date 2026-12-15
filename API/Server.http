@@ -1,6 +1,38 @@
-@Server_HostAddress = http://localhost:5089
+@Server_HostAddress = http://localhost:3000
+@EventId = 00000000-0000-0000-0000-000000000000
 
-GET {{Server_HostAddress}}/weatherforecast/
+### Wszystkie nadchodzące wydarzenia
+GET {{Server_HostAddress}}/api/events
 Accept: application/json
 
-###
+### Druga strona, po 2 wyniki
+GET {{Server_HostAddress}}/api/events?page=2&pageSize=2
+Accept: application/json
+
+### Od najdalszej daty
+GET {{Server_HostAddress}}/api/events?sort=desc
+Accept: application/json
+
+### Filtr po mieście (Kraków)
+GET {{Server_HostAddress}}/api/events?city=Krak%C3%B3w
+Accept: application/json
+
+### Filtr po kategorii
+GET {{Server_HostAddress}}/api/events?category=pop
+Accept: application/json
+
+### Wyszukiwanie po tytule
+GET {{Server_HostAddress}}/api/events?search=jazz
+Accept: application/json
+
+### Wyszukiwanie po artyście
+GET {{Server_HostAddress}}/api/events?search=lennaa
+Accept: application/json
+
+### Miasta i kategorie do filtrów
+GET {{Server_HostAddress}}/api/events/filters
+Accept: application/json
+
+### Szczegóły wydarzenia (wklej EventId z listy na górze pliku)
+GET {{Server_HostAddress}}/api/events/{{EventId}}
+Accept: application/json
