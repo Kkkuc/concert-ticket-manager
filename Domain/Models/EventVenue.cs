@@ -9,6 +9,7 @@ public class EventVenue
     public int Capacity { get; set; }
     public bool IsActive { get; set; } = true;
     public string? Description { get; set; }
+    public string? ImageUrl { get; set; }
 
     public ICollection<VenueZone> VenueZones { get; set; } = [];
     public ICollection<Event> Events { get; set; } = [];

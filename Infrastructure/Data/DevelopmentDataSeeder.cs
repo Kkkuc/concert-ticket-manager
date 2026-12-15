@@ -37,10 +37,23 @@ public static class DevelopmentDataSeeder
         var club = CreateVenue("Klub cebuliarz", "Warszawa", "ul. El primo 67", 400);
         var stage = CreateVenue("Scena Morska", "Gdańsk", "ul. Portowa 3", 2000);
 
-        var rockBand = new Artist { Name = "Głośne Kible", Genre = "Rock" };
-        var jazzBand = new Artist { Name = "Angry birds", Genre = "Jazz" };
-        var popSinger = new Artist { Name = "Lennaa", Genre = "Pop" };
-
+        var rockBand = new Artist
+        {
+            Name = "Głośne Kible",
+            Genre = "Rock",
+            ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqI6ekmBNJRzZTf5SqA_RUpYd6kKBoZxEwKF79C7jUTNJW1ND60imdCtw&s=10"
+        };
+        var jazzBand = new Artist
+        {
+            Name = "Angry birds",
+            Genre = "Jazz"
+        };
+        var popSinger = new Artist
+        {
+            Name = "Sanah",
+            Genre = "Pop",
+            ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH1LcQcbBZC-0OUHhSSNxbH_qFDw-8-2hnCFMHUhYVmw&s"
+        };
         var standing = CreatePool("Płyta", 149, 100);
         var seats = CreatePool("Trybuny", 99, 200);
         var soldOut = CreatePool("Bilet standardowy", 60, 20);
@@ -48,7 +61,8 @@ public static class DevelopmentDataSeeder
         context.Events.AddRange(
             CreateEvent("Rockowa Noc", "Rock", EventStatus.Published, 30, coordinator, hall,
                 [rockBand, popSinger], [standing, seats],
-                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN6dRHl0gKBOeFtzQXnTOD-SzCBZ10DrjyGPlNZjbO72wgv_Ybmd3S9OA&s=10"),
+                imageUrl:
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN6dRHl0gKBOeFtzQXnTOD-SzCBZ10DrjyGPlNZjbO72wgv_Ybmd3S9OA&s=10"),
             CreateEvent("Jazz nad Wisłą", "Jazz", EventStatus.Published, 14, coordinator, club,
                 [jazzBand], [CreatePool("Bilet standardowy", 80, 300)]),
             CreateEvent("Wieczór autystyczny", "Pop", EventStatus.Published, 7, coordinator, hall,
@@ -79,12 +93,18 @@ public static class DevelopmentDataSeeder
         PasswordHash = string.Empty // na te konta nie da się zalogować
     };
 
-    private static EventVenue CreateVenue(string name, string city, string address, int capacity) => new()
+    private static EventVenue CreateVenue(
+        string name,
+        string city,
+        string address,
+        int capacity,
+        string? imageUrl = null) => new()
     {
         Name = name,
         City = city,
         Address = address,
-        Capacity = capacity
+        Capacity = capacity,
+        ImageUrl = imageUrl
     };
 
     private static TicketPool CreatePool(string name, decimal price, int limit, int salesStartInDays = -60) => new()
@@ -142,12 +162,12 @@ public static class DevelopmentDataSeeder
         int quantity,
         OrderStatus status,
         int expiresInDays = -1) => new()
-        {
-            Client = client,
-            Status = status,
-            TotalPrice = pool.Price * quantity,
-            ExpiresAt = DateTime.UtcNow.AddDays(expiresInDays),
-            PaidAt = status == OrderStatus.Paid ? DateTime.UtcNow : null,
-            OrderItems = [new OrderItem { TicketPool = pool, Quantity = quantity, UnitPrice = pool.Price }]
-        };
+    {
+        Client = client,
+        Status = status,
+        TotalPrice = pool.Price * quantity,
+        ExpiresAt = DateTime.UtcNow.AddDays(expiresInDays),
+        PaidAt = status == OrderStatus.Paid ? DateTime.UtcNow : null,
+        OrderItems = [new OrderItem { TicketPool = pool, Quantity = quantity, UnitPrice = pool.Price }]
+    };
 }

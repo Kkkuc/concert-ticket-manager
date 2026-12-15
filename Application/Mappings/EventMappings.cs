@@ -52,7 +52,8 @@ public static class EventMappings
                 City = e.EventVenue.City,
                 Address = e.EventVenue.Address,
                 Capacity = e.EventVenue.Capacity,
-                Description = e.EventVenue.Description
+                Description = e.EventVenue.Description,
+                ImageUrl = e.EventVenue.ImageUrl
             },
             Artists = e.EventArtists
                 .OrderBy(ea => ea.PerformanceOrder)
@@ -62,7 +63,8 @@ public static class EventMappings
                     Name = ea.Artist.Name,
                     Genre = ea.Artist.Genre,
                     PerformanceOrder = ea.PerformanceOrder,
-                    IsHeadliner = ea.IsHeadliner
+                    IsHeadliner = ea.IsHeadliner,
+                    ImageUrl = ea.Artist.ImageUrl
                 })
                 .ToList(),
             TicketPools = e.TicketPools

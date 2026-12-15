@@ -80,12 +80,12 @@
       "noDescription": "No event description provided.",
       "artists": "Artists",
       "headliner": "Headliner",
-      "tickets": "Bilety",
-      "availableCount": "Dostępne: {{available}} / {{max}}",
-      "soldOut": "Wyprzedane",
-      "salesClosed": "Sprzedaż niedostępna",
-      "total": "Razem",
-      "buyTickets": "Kup bilety"
+      "tickets": "Tickers",
+      "availableCount": "Available: {{available}} / {{max}}",
+      "soldOut": "Sold out",
+      "salesClosed": "Sales closed",
+      "total": "Total",
+      "buyTickets": "Buy tickets"
     }
   }
 }

@@ -8,4 +8,5 @@ public class EventVenueDto
     public string Address { get; init; } = string.Empty;
     public int Capacity { get; init; }
     public string? Description { get; init; }
+    public string? ImageUrl { get; set; }
 }
