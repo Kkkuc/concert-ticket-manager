@@ -9,8 +9,10 @@ export default function AuthTabs() {
         { id: 1, to: "/login", text: t("auth.loginTitle") },
     ];
 
+    const containerClass = "flex mb-3.75";
+
     return (
-        <div className="flex mb-3.75">
+        <div className={containerClass}>
             {tabs.map((tab) => (
                 <AuthTabButton key={tab.id} {...tab} />
             ))}
