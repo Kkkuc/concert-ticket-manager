@@ -1,5 +1,6 @@
 ﻿using Application.DTOs;
 using Application.Interfaces;
+using Domain.Enums;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("api/admin/venues")]
-[Authorize(Roles = "ADMIN")]
+[Authorize( Roles = nameof(UserRole.Admin))]
 public class AdminVenuesController(IEventVenueService service, IValidator<VenueRequestDto> validator) : ControllerBase
 {
     [HttpGet]

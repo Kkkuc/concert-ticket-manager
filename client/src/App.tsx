@@ -28,11 +28,11 @@ function App() {
                   <Route path="/register" element={<RegisterPage />} />
               </Route>
 
-              <Route path="*" element={<NotFound />} />
-              
               <Route element={<AdminRoute />}>
                   <Route path="/admin" element={<AdminPage />} />
               </Route>
+
+              <Route path="*" element={<NotFound />} />
           </Routes>
       </div>
   ) 
